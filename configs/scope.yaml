@@ -1,0 +1,16 @@
+# v1 scope definition for HerbRx
+# Target v1 coverage:
+#   - ~60 botanicals and foods
+#   - ~150 drugs
+#   - Core ADME / nuclear receptor proteins:
+#     CYP3A4, CYP2C9, CYP2D6, CYP1A2, CYP2C19, ABCB1 (P-gp), SLCO1B1 (OATP1B1), NR1I2 (PXR), AHR
+#
+# Do not expand this scope without explicit approval.
+
+botanicals: []
+
+foods: []
+
+drugs: []
+
+proteins: []

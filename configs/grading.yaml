@@ -1,0 +1,32 @@
+# Rule-based evidence grading and severity configuration
+# Severity is computed deterministically in src/herbrx/grading/, never by an LLM.
+
+# TODO: Cite FDA In Vitro Drug Interaction Studies — Cytochrome P450 Enzyme- and
+# Transporter-Mediated Drug Interactions Guidance for Industry (2020) for fold-change
+# and AUC ratio thresholds.
+pk_thresholds:
+  auc_ratio_minor: 1.25
+  auc_ratio_moderate: 2.0
+  auc_ratio_major: 5.0
+  ic50_ki_micromolar_cutoff: 10.0
+
+# TODO: Cite FDA in vitro DDI guidance and clinical evidence hierarchy for tier ordering.
+evidence_tier_order:
+  - human_clinical_trial
+  - human_pk_study
+  - case_report_series
+  - animal_in_vivo
+  - in_vitro_mechanistic
+  - computational_prediction
+
+# TODO: Cite FDA in vitro DDI guidance when finalizing severity escalation rules.
+severity_rules:
+  contraindicated:
+    min_auc_ratio: 5.0
+    requires_narrow_therapeutic_index: true
+  major:
+    min_auc_ratio: 2.0
+  moderate:
+    min_auc_ratio: 1.25
+  minor:
+    min_auc_ratio: 1.0

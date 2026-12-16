@@ -1,0 +1,12 @@
+# Default model configuration (overridable via environment variables in .env)
+
+llm:
+  explain_model: gpt-4o-mini
+  extract_model: gpt-4o-mini
+  temperature: 0.0
+
+retrieval:
+  embedding_model: BAAI/bge-m3
+  reranker_model: BAAI/bge-reranker-v2-m3
+  top_k_vector: 20
+  top_k_rerank: 5

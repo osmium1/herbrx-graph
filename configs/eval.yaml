@@ -1,0 +1,11 @@
+# Gold evaluation set configuration
+
+split_seed: "herbrx-gold-v1"
+dev_fraction: 0.3333333333333333
+
+category_quotas:
+  HIGH_RISK: 40
+  MULTI_HOP_NOVEL: 30
+  NO_DOC_INTERACTION: 40
+  NOISY_INPUT: 40
+  PD_CLASS: 30

@@ -1,0 +1,4 @@
+id,public_id,name,name_scientific,itis_id,ncbi_taxonomy_id
+1,FOOD00001,Grapefruit,Citrus paradisi,28882,37656
+2,FOOD00002,Turmeric,Curcuma longa,42394,136217
+3,FOOD00003,Unrelated Berry,Rubus idaeus,24947,32247

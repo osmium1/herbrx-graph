@@ -10,7 +10,7 @@ help:
 	@echo "  typecheck    Run mypy on src"
 	@echo "  test         Run pytest"
 	@echo "  doctor       Check Neo4j and Qdrant connectivity"
-	@echo "  ingest       Run data ingestion (not implemented yet)"
+	@echo "  ingest       Run offline-safe entity catalog build and show manual steps"
 	@echo "  build-graph  Build Neo4j knowledge graph (not implemented yet)"
 	@echo "  build-index  Build Qdrant vector index (not implemented yet)"
 	@echo "  eval         Run evaluation suite (not implemented yet)"
@@ -42,7 +42,8 @@ doctor:
 	uv run herbrx doctor
 
 ingest:
-	@echo "not implemented yet"
+	uv run herbrx build-entities --offline
+	@echo "Pending manual steps: see docs/MANUAL_STEPS.md"
 
 build-graph:
 	@echo "not implemented yet"

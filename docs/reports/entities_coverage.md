@@ -2,7 +2,7 @@
 
 - **Total entities**: 245
 - **Total normalized synonyms**: 541
-- **FooDB enrichment**: pending manual download (see docs/MANUAL_STEPS.md)
+- **FooDB enrichment**: loaded
 
 ## Counts by Entity Type
 
@@ -23,7 +23,7 @@
 | drug | `atc_codes` | 159 | 161 | 98.8% |
 | botanical | `ncbi_tax_id` | 49 | 49 | 100.0% |
 | food | `ncbi_tax_id` | 9 | 9 | 100.0% |
-| food | `foodb_id` | 0 | 9 | 0.0% |
+| food | `foodb_id` | 8 | 9 | 88.9% |
 | protein | `uniprot_id` | 9 | 9 | 100.0% |
 | protein | `hgnc_symbol` | 9 | 9 | 100.0% |
 

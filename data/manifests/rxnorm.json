@@ -1,7 +1,7 @@
 {
   "cached_atc_queries": 160,
   "cached_rxcui_queries": 161,
-  "date": "2026-12-16T08:51:49Z",
+  "date": "2026-12-16T09:05:16Z",
   "license_note": "UMLS / NLM RxNorm & RxClass terms (public domain / attribution; verify redistribution).",
   "sha256": "a76e1c4ea110d4ba9e57404435f14b0de1ed10bdc0483067eeb1c68230dc2ace",
   "source": "rxnorm_rxclass",

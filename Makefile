@@ -1,0 +1,60 @@
+.PHONY: help install up down lint format typecheck test doctor ingest build-graph build-index eval demo all
+
+help:
+	@echo "Available targets:"
+	@echo "  install      Install dependencies with uv sync"
+	@echo "  up           Start Neo4j and Qdrant containers"
+	@echo "  down         Stop Neo4j and Qdrant containers"
+	@echo "  lint         Run ruff check"
+	@echo "  format       Run ruff format"
+	@echo "  typecheck    Run mypy on src"
+	@echo "  test         Run pytest"
+	@echo "  doctor       Check Neo4j and Qdrant connectivity"
+	@echo "  ingest       Run data ingestion (not implemented yet)"
+	@echo "  build-graph  Build Neo4j knowledge graph (not implemented yet)"
+	@echo "  build-index  Build Qdrant vector index (not implemented yet)"
+	@echo "  eval         Run evaluation suite (not implemented yet)"
+	@echo "  demo         Launch demo UI (not implemented yet)"
+	@echo "  all          Run full pipeline (not implemented yet)"
+
+install:
+	uv sync
+
+up:
+	docker compose up -d
+
+down:
+	docker compose down
+
+lint:
+	uv run ruff check .
+
+format:
+	uv run ruff format .
+
+typecheck:
+	uv run mypy src
+
+test:
+	uv run pytest
+
+doctor:
+	uv run herbrx doctor
+
+ingest:
+	@echo "not implemented yet"
+
+build-graph:
+	@echo "not implemented yet"
+
+build-index:
+	@echo "not implemented yet"
+
+eval:
+	@echo "not implemented yet"
+
+demo:
+	@echo "not implemented yet"
+
+all:
+	@echo "not implemented yet"

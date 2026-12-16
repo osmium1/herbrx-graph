@@ -1,16 +1,584 @@
 # v1 scope definition for HerbRx
 # Target v1 coverage:
-#   - ~60 botanicals and foods
-#   - ~150 drugs
-#   - Core ADME / nuclear receptor proteins:
-#     CYP3A4, CYP2C9, CYP2D6, CYP1A2, CYP2C19, ABCB1 (P-gp), SLCO1B1 (OATP1B1), NR1I2 (PXR), AHR
+#   - ~60 botanicals, foods, and supplements (67 total here: all 56 botanicals/foods
+#     and 9 non-botanical supplements requested for v1, plus Asparagus racemosus
+#     [shatavari] and Eleutherococcus senticosus [Siberian ginseng, flagged] so all
+#     seed synonyms resolve to canonical entities).
+#   - ~150 drugs (with is_nti flag for narrow-therapeutic-index drugs)
+#   - 9 core ADME / nuclear receptor proteins (UniProt + HGNC verified via UniProt REST)
+#   - 8 core drug classes with WHO ATC prefixes
+#
+# Notes on botanical nomenclature adjustments:
+#   - Mentha piperbita -> Mentha piperita (corrected spelling typo)
+#   - Emblica officinalis -> canonical query Phyllanthus emblica / Emblica officinalis
+#   - Cimicifuga racemosa -> synonym Actaea racemosa
+#   - Epimedium spp. -> query_name "Epimedium" for NCBI Taxonomy genus lookup
+#   - Citrus x sinensis -> query_name "Citrus sinensis" for NCBI Taxonomy lookup
 #
 # Do not expand this scope without explicit approval.
 
-botanicals: []
+botanicals:
+  - name: Hypericum perforatum
+    common_name: St. John's wort
+  - name: Curcuma longa
+    common_name: turmeric
+  - name: Withania somnifera
+    common_name: ashwagandha
+  - name: Bacopa monnieri
+    common_name: bacopa
+  - name: Centella asiatica
+    common_name: gotu kola
+  - name: Ginkgo biloba
+    common_name: ginkgo
+  - name: Panax ginseng
+    common_name: Asian ginseng
+  - name: Panax quinquefolius
+    common_name: American ginseng
+  - name: Eleutherococcus senticosus
+    common_name: Siberian ginseng
+    note: Flagged distinct genus from Panax; included for ginseng disambiguation
+  - name: Silybum marianum
+    common_name: milk thistle
+  - name: Echinacea purpurea
+    common_name: echinacea
+  - name: Valeriana officinalis
+    common_name: valerian
+  - name: Piper methysticum
+    common_name: kava
+  - name: Glycyrrhiza glabra
+    common_name: licorice
+  - name: Serenoa repens
+    common_name: saw palmetto
+  - name: Cimicifuga racemosa
+    common_name: black cohosh
+    query_name: Actaea racemosa
+  - name: Tinospora cordifolia
+    common_name: giloy
+  - name: Ocimum tenuiflorum
+    common_name: tulsi
+  - name: Azadirachta indica
+    common_name: neem
+  - name: Trigonella foenum-graecum
+    common_name: fenugreek
+  - name: Piper nigrum
+    common_name: black pepper
+  - name: Nigella sativa
+    common_name: black seed
+  - name: Boswellia serrata
+    common_name: boswellia
+  - name: Emblica officinalis
+    common_name: amla
+    query_name: Phyllanthus emblica
+  - name: Terminalia chebula
+    common_name: haritaki
+  - name: Andrographis paniculata
+    common_name: kalmegh
+  - name: Asparagus racemosus
+    common_name: shatavari
+    note: Added for Ayurvedic v1 synonym coverage
+  - name: Mentha piperita
+    common_name: peppermint
+    note: Corrected from Mentha piperbita
+  - name: Matricaria chamomilla
+    common_name: chamomile
+  - name: Sambucus nigra
+    common_name: elderberry
+  - name: Vaccinium macrocarpon
+    common_name: cranberry
+  - name: Salvia miltiorrhiza
+    common_name: danshen
+  - name: Angelica sinensis
+    common_name: dong quai
+  - name: Epimedium spp.
+    common_name: horny goat weed
+    query_name: Epimedium
+  - name: Rhodiola rosea
+    common_name: rhodiola
+  - name: Cannabis sativa
+    common_name: cannabidiol (CBD)
+    note: CBD-only scope
+  - name: Mitragyna speciosa
+    common_name: kratom
+  - name: Aloe vera
+    common_name: aloe vera
+  - name: Cynara scolymus
+    common_name: artichoke
+  - name: Taraxacum officinale
+    common_name: dandelion
+  - name: Urtica dioica
+    common_name: stinging nettle
+  - name: Lavandula angustifolia
+    common_name: lavender
+  - name: Hibiscus sabdariffa
+    common_name: hibiscus
+  - name: Moringa oleifera
+    common_name: moringa
+  - name: Allium sativum
+    common_name: garlic
+  - name: Zingiber officinale
+    common_name: ginger
+  - name: Camellia sinensis
+    common_name: green tea
+  - name: Cinnamomum verum
+    common_name: Ceylon cinnamon
+  - name: Cinnamomum cassia
+    common_name: cassia cinnamon
+    query_name: Cinnamomum aromaticum
 
-foods: []
+foods:
+  - name: Citrus paradisi
+    common_name: grapefruit
+  - name: Citrus aurantium
+    common_name: Seville orange
+  - name: Citrus x sinensis
+    common_name: sweet orange
+    query_name: Citrus sinensis
+  - name: Punica granatum
+    common_name: pomegranate
+  - name: Brassica oleracea
+    common_name: broccoli
+  - name: Vitis vinifera
+    common_name: grape
+  - name: Glycine max
+    common_name: soy
+  - name: Linum usitatissimum
+    common_name: flaxseed
+  - name: Coffea arabica
+    common_name: coffee
 
-drugs: []
+supplements:
+  - name: 5-HTP
+    common_name: 5-hydroxytryptophan
+  - name: SAMe
+    common_name: S-adenosylmethionine
+  - name: melatonin
+    common_name: melatonin
+  - name: vitamin K
+    common_name: vitamin K
+  - name: vitamin E
+    common_name: vitamin E
+  - name: fish oil
+    common_name: omega-3 fatty acids
+  - name: coenzyme Q10
+    common_name: CoQ10
+  - name: calcium
+    common_name: calcium
+  - name: magnesium
+    common_name: magnesium
 
-proteins: []
+drugs:
+  # Narrow-therapeutic-index (NTI) drugs
+  - name: warfarin
+    is_nti: true
+  - name: digoxin
+    is_nti: true
+  - name: tacrolimus
+    is_nti: true
+  - name: cyclosporine
+    is_nti: true
+  - name: sirolimus
+    is_nti: true
+  - name: everolimus
+    is_nti: true
+  - name: theophylline
+    is_nti: true
+  - name: phenytoin
+    is_nti: true
+  - name: carbamazepine
+    is_nti: true
+  - name: valproate
+    is_nti: true
+  - name: lithium
+    is_nti: true
+  - name: methotrexate
+    is_nti: true
+  - name: levothyroxine
+    is_nti: true
+  - name: amiodarone
+    is_nti: true
+  - name: colchicine
+    is_nti: true
+
+  # CYP / P-gp probe and index substrates
+  - name: midazolam
+    is_nti: false
+  - name: simvastatin
+    is_nti: false
+  - name: atorvastatin
+    is_nti: false
+  - name: rosuvastatin
+    is_nti: false
+  - name: omeprazole
+    is_nti: false
+  - name: clopidogrel
+    is_nti: false
+  - name: tolbutamide
+    is_nti: false
+  - name: losartan
+    is_nti: false
+  - name: caffeine
+    is_nti: false
+  - name: metoprolol
+    is_nti: false
+  - name: dextromethorphan
+    is_nti: false
+
+  # SSRIs & SNRIs
+  - name: sertraline
+    is_nti: false
+  - name: fluoxetine
+    is_nti: false
+  - name: paroxetine
+    is_nti: false
+  - name: citalopram
+    is_nti: false
+  - name: escitalopram
+    is_nti: false
+  - name: fluvoxamine
+    is_nti: false
+  - name: venlafaxine
+    is_nti: false
+  - name: desvenlafaxine
+    is_nti: false
+  - name: duloxetine
+    is_nti: false
+
+  # TCAs
+  - name: amitriptyline
+    is_nti: false
+  - name: nortriptyline
+    is_nti: false
+  - name: imipramine
+    is_nti: false
+  - name: desipramine
+    is_nti: false
+  - name: doxepin
+    is_nti: false
+  - name: clomipramine
+    is_nti: false
+
+  # Benzodiazepines
+  - name: alprazolam
+    is_nti: false
+  - name: diazepam
+    is_nti: false
+  - name: lorazepam
+    is_nti: false
+  - name: clonazepam
+    is_nti: false
+  - name: triazolam
+    is_nti: false
+  - name: temazepam
+    is_nti: false
+
+  # Antipsychotics
+  - name: haloperidol
+    is_nti: false
+  - name: risperidone
+    is_nti: false
+  - name: olanzapine
+    is_nti: false
+  - name: quetiapine
+    is_nti: false
+  - name: aripiprazole
+    is_nti: false
+  - name: clozapine
+    is_nti: true
+  - name: ziprasidone
+    is_nti: false
+  - name: chlorpromazine
+    is_nti: false
+
+  # Antihypertensives: ACEi, ARB, CCB, Beta-blockers
+  - name: lisinopril
+    is_nti: false
+  - name: enalapril
+    is_nti: false
+  - name: ramipril
+    is_nti: false
+  - name: captopril
+    is_nti: false
+  - name: benazepril
+    is_nti: false
+  - name: valsartan
+    is_nti: false
+  - name: irbesartan
+    is_nti: false
+  - name: candesartan
+    is_nti: false
+  - name: olmesartan
+    is_nti: false
+  - name: telmisartan
+    is_nti: false
+  - name: amlodipine
+    is_nti: false
+  - name: nifedipine
+    is_nti: false
+  - name: diltiazem
+    is_nti: false
+  - name: verapamil
+    is_nti: false
+  - name: felodipine
+    is_nti: false
+  - name: nicardipine
+    is_nti: false
+  - name: propranolol
+    is_nti: false
+  - name: atenolol
+    is_nti: false
+  - name: carvedilol
+    is_nti: false
+  - name: bisoprolol
+    is_nti: false
+  - name: nebivolol
+    is_nti: false
+  - name: labetalol
+    is_nti: false
+
+  # Antidiabetics
+  - name: metformin
+    is_nti: false
+  - name: glipizide
+    is_nti: false
+  - name: glyburide
+    is_nti: false
+  - name: glimepiride
+    is_nti: false
+  - name: sitagliptin
+    is_nti: false
+  - name: linagliptin
+    is_nti: false
+  - name: saxagliptin
+    is_nti: false
+  - name: empagliflozin
+    is_nti: false
+  - name: dapagliflozin
+    is_nti: false
+  - name: canagliflozin
+    is_nti: false
+  - name: pioglitazone
+    is_nti: false
+  - name: repaglinide
+    is_nti: false
+  - name: insulin glargine
+    is_nti: false
+  - name: insulin lispro
+    is_nti: false
+
+  # Anticoagulants & Antiplatelets
+  - name: apixaban
+    is_nti: false
+  - name: rivaroxaban
+    is_nti: false
+  - name: dabigatran
+    is_nti: false
+  - name: edoxaban
+    is_nti: false
+  - name: heparin
+    is_nti: false
+  - name: enoxaparin
+    is_nti: false
+  - name: aspirin
+    is_nti: false
+  - name: prasugrel
+    is_nti: false
+  - name: ticagrelor
+    is_nti: false
+  - name: cilostazol
+    is_nti: false
+
+  # Statins
+  - name: pravastatin
+    is_nti: false
+  - name: fluvastatin
+    is_nti: false
+  - name: lovastatin
+    is_nti: false
+  - name: pitavastatin
+    is_nti: false
+
+  # PPIs
+  - name: esomeprazole
+    is_nti: false
+  - name: pantoprazole
+    is_nti: false
+  - name: lansoprazole
+    is_nti: false
+  - name: rabeprazole
+    is_nti: false
+
+  # Opioids
+  - name: morphine
+    is_nti: false
+  - name: oxycodone
+    is_nti: false
+  - name: hydrocodone
+    is_nti: false
+  - name: fentanyl
+    is_nti: false
+  - name: tramadol
+    is_nti: false
+  - name: codeine
+    is_nti: false
+  - name: methadone
+    is_nti: false
+  - name: buprenorphine
+    is_nti: false
+
+  # Oral contraceptives
+  - name: ethinyl estradiol
+    is_nti: false
+  - name: levonorgestrel
+    is_nti: false
+  - name: norethindrone
+    is_nti: false
+  - name: drospirenone
+    is_nti: false
+  - name: desogestrel
+    is_nti: false
+
+  # Antiretrovirals
+  - name: efavirenz
+    is_nti: false
+  - name: ritonavir
+    is_nti: false
+  - name: atazanavir
+    is_nti: false
+  - name: darunavir
+    is_nti: false
+  - name: dolutegravir
+    is_nti: false
+  - name: tenofovir
+    is_nti: false
+
+  # Antifungals
+  - name: ketoconazole
+    is_nti: false
+  - name: itraconazole
+    is_nti: false
+  - name: fluconazole
+    is_nti: false
+  - name: voriconazole
+    is_nti: false
+  - name: posaconazole
+    is_nti: false
+
+  # Macrolides
+  - name: erythromycin
+    is_nti: false
+  - name: clarithromycin
+    is_nti: false
+  - name: azithromycin
+    is_nti: false
+
+  # Fluoroquinolones
+  - name: ciprofloxacin
+    is_nti: false
+  - name: levofloxacin
+    is_nti: false
+  - name: moxifloxacin
+    is_nti: false
+
+  # Oncology / Targeted
+  - name: imatinib
+    is_nti: false
+  - name: tamoxifen
+    is_nti: false
+
+  # MAOIs & other high-interaction drugs
+  - name: phenelzine
+    is_nti: false
+  - name: tranylcypromine
+    is_nti: false
+  - name: selegiline
+    is_nti: false
+  - name: linezolid
+    is_nti: false
+  - name: trazodone
+    is_nti: false
+  - name: bupropion
+    is_nti: false
+  - name: mirtazapine
+    is_nti: false
+  - name: buspirone
+    is_nti: false
+  - name: rifampin
+    is_nti: false
+  - name: phenobarbital
+    is_nti: false
+  - name: lamotrigine
+    is_nti: false
+  - name: furosemide
+    is_nti: false
+  - name: hydrochlorothiazide
+    is_nti: false
+  - name: spironolactone
+    is_nti: false
+  - name: sildenafil
+    is_nti: false
+  - name: ibuprofen
+    is_nti: false
+  - name: naproxen
+    is_nti: false
+  - name: celecoxib
+    is_nti: false
+  - name: acetaminophen
+    is_nti: false
+  - name: prednisone
+    is_nti: false
+
+proteins:
+  - symbol: CYP3A4
+    hgnc_symbol: CYP3A4
+    uniprot_id: P08684
+    name: Cytochrome P450 3A4
+  - symbol: CYP2C9
+    hgnc_symbol: CYP2C9
+    uniprot_id: P11712
+    name: Cytochrome P450 2C9
+  - symbol: CYP2D6
+    hgnc_symbol: CYP2D6
+    uniprot_id: P10635
+    name: Cytochrome P450 2D6
+  - symbol: CYP1A2
+    hgnc_symbol: CYP1A2
+    uniprot_id: P05177
+    name: Cytochrome P450 1A2
+  - symbol: CYP2C19
+    hgnc_symbol: CYP2C19
+    uniprot_id: P33261
+    name: Cytochrome P450 2C19
+  - symbol: ABCB1
+    hgnc_symbol: ABCB1
+    uniprot_id: P08183
+    name: ATP-dependent translocase ABCB1 (P-gp)
+  - symbol: SLCO1B1
+    hgnc_symbol: SLCO1B1
+    uniprot_id: Q9Y6L6
+    name: Solute carrier organic anion transporter family member 1B1 (OATP1B1)
+  - symbol: NR1I2
+    hgnc_symbol: NR1I2
+    uniprot_id: O75469
+    name: Nuclear receptor subfamily 1 group I member 2 (PXR)
+  - symbol: AHR
+    hgnc_symbol: AHR
+    uniprot_id: P35869
+    name: Aryl hydrocarbon receptor
+
+drug_classes:
+  - name: SSRI
+    atc_prefixes: ["N06AB"]
+  - name: SNRI
+    atc_prefixes: ["N06AX"]
+  - name: anticoagulant
+    atc_prefixes: ["B01AA", "B01AB", "B01AE", "B01AF"]
+  - name: antiplatelet
+    atc_prefixes: ["B01AC"]
+  - name: statin
+    atc_prefixes: ["C10AA"]
+  - name: benzodiazepine
+    atc_prefixes: ["N05BA", "N05CD", "N03AE"]
+  - name: opioid
+    atc_prefixes: ["N02A"]
+  - name: MAOI
+    atc_prefixes: ["N06AF", "N06AG"]

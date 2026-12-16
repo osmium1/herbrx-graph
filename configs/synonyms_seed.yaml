@@ -1,0 +1,451 @@
+# Hand-written synonym seed table for all in-scope botanicals, foods, and supplements.
+# Ambiguous synonyms (mapping to >1 canonical entity) are listed under `ambiguous`
+# and must always return AMBIGUOUS with all candidate entities.
+
+synonyms:
+  Hypericum perforatum:
+    - St. John's wort
+    - St Johns wort
+    - Saint John's wort
+    - SJW
+    - hypericum
+    - Klamath weed
+    - goatweed
+
+  Curcuma longa:
+    - turmeric
+    - haldi
+    - curcumin
+    - curcuma
+    - Indian saffron
+    - haridra
+    - Theracurmin
+    - Meriva
+
+  Withania somnifera:
+    - ashwagandha
+    - Indian ginseng
+    - winter cherry
+    - withania
+    - KSM-66
+    - Sensoril
+    - aswagandha
+
+  Bacopa monnieri:
+    - bacopa
+    - water hyssop
+    - herb of grace
+    - jalanimba
+    - Bacognize
+    - Synapsa
+
+  Centella asiatica:
+    - gotu kola
+    - mandukaparni
+    - centella
+    - Indian pennywort
+    - Asiatic pennywort
+    - tiger grass
+
+  Ginkgo biloba:
+    - ginkgo
+    - ginkgo biloba
+    - maidenhair tree
+    - EGb 761
+    - EGb761
+    - gingko
+
+  Panax ginseng:
+    - Asian ginseng
+    - Korean ginseng
+    - Chinese ginseng
+    - red ginseng
+    - panax ginseng
+    - ren shen
+
+  Panax quinquefolius:
+    - American ginseng
+    - North American ginseng
+    - Wisconsin ginseng
+    - Canadian ginseng
+
+  Eleutherococcus senticosus:
+    - Siberian ginseng
+    - eleuthero
+    - eleutherococcus
+    - ci wu jia
+
+  Allium sativum:
+    - garlic
+    - lahsun
+    - lasun
+    - aged garlic
+    - Kyolic
+    - allicin
+
+  Zingiber officinale:
+    - ginger
+    - adrak
+    - shunthi
+    - sonth
+    - ginger root
+
+  Camellia sinensis:
+    - green tea
+    - black tea
+    - oolong tea
+    - matcha
+    - EGCG
+    - green tea catechin
+
+  Silybum marianum:
+    - milk thistle
+    - silymarin
+    - silibinin
+    - silybin
+    - Mary thistle
+    - Legalon
+
+  Echinacea purpurea:
+    - echinacea
+    - purple coneflower
+    - coneflower
+
+  Valeriana officinalis:
+    - valerian
+    - valerian root
+    - tagara
+    - garden heliotrope
+
+  Piper methysticum:
+    - kava
+    - kava kava
+    - kava-kava
+    - awa
+    - kavalactones
+
+  Glycyrrhiza glabra:
+    - licorice
+    - liquorice
+    - mulethi
+    - yashtimadhu
+    - DGL
+    - deglycyrrhizinated licorice
+    - glycyrrhizin
+
+  Serenoa repens:
+    - saw palmetto
+    - sabal
+    - Permixon
+
+  Cimicifuga racemosa:
+    - black cohosh
+    - Actaea racemosa
+    - cimicifuga
+    - Remifemin
+    - black snakeroot
+
+  Tinospora cordifolia:
+    - giloy
+    - guduchi
+    - amrita
+    - tinospora
+    - heart-leaved moonseed
+
+  Ocimum tenuiflorum:
+    - tulsi
+    - holy basil
+    - Ocimum sanctum
+    - sacred basil
+
+  Azadirachta indica:
+    - neem
+    - nimba
+    - Indian lilac
+    - margosa
+
+  Trigonella foenum-graecum:
+    - fenugreek
+    - methi
+    - fenugreek seed
+
+  Cinnamomum verum:
+    - Ceylon cinnamon
+    - true cinnamon
+    - Cinnamomum zeylanicum
+    - dalchini
+
+  Cinnamomum cassia:
+    - cassia cinnamon
+    - Chinese cinnamon
+    - Cinnamomum aromaticum
+    - cassia
+
+  Piper nigrum:
+    - black pepper
+    - kali mirch
+    - piperine
+    - BioPerine
+    - maricha
+
+  Nigella sativa:
+    - black seed
+    - black cumin
+    - kalonji
+    - nigella
+    - thymoquinone
+    - black caraway
+
+  Boswellia serrata:
+    - boswellia
+    - Indian frankincense
+    - shallaki
+    - salai guggal
+    - AKBA
+
+  Emblica officinalis:
+    - amla
+    - Indian gooseberry
+    - amalaki
+    - Phyllanthus emblica
+
+  Terminalia chebula:
+    - haritaki
+    - harad
+    - myrobalan
+    - chebulic myrobalan
+
+  Andrographis paniculata:
+    - kalmegh
+    - andrographis
+    - king of bitters
+    - kirayat
+
+  Asparagus racemosus:
+    - shatavari
+    - satavar
+    - wild asparagus
+
+  Mentha piperita:
+    - peppermint
+    - peppermint oil
+    - Mentha piperbita
+    - pudina
+
+  Matricaria chamomilla:
+    - chamomile
+    - German chamomile
+    - Matricaria recutita
+    - babuna
+
+  Sambucus nigra:
+    - elderberry
+    - black elderberry
+    - sambucus
+    - Sambucol
+
+  Vaccinium macrocarpon:
+    - cranberry
+    - cranberry juice
+    - American cranberry
+
+  Salvia miltiorrhiza:
+    - danshen
+    - red sage
+    - tanshinone
+
+  Angelica sinensis:
+    - dong quai
+    - dang gui
+    - female ginseng
+
+  Epimedium spp.:
+    - horny goat weed
+    - epimedium
+    - yin yang huo
+    - icariin
+
+  Rhodiola rosea:
+    - rhodiola
+    - golden root
+    - arctic root
+    - roseroot
+
+  Cannabis sativa:
+    - CBD
+    - cannabidiol
+    - hemp CBD
+    - Epidiolex
+
+  Mitragyna speciosa:
+    - kratom
+    - mitragynine
+
+  Aloe vera:
+    - aloe vera
+    - aloe
+    - ghritkumari
+    - aloe juice
+
+  Cynara scolymus:
+    - artichoke
+    - globe artichoke
+    - artichoke leaf
+
+  Taraxacum officinale:
+    - dandelion
+    - dandelion root
+    - dandelion leaf
+
+  Urtica dioica:
+    - stinging nettle
+    - nettle
+    - nettle root
+    - bichhu booti
+
+  Lavandula angustifolia:
+    - lavender
+    - English lavender
+    - Silexan
+
+  Hibiscus sabdariffa:
+    - hibiscus
+    - roselle
+    - hibiscus tea
+    - sour tea
+
+  Moringa oleifera:
+    - moringa
+    - drumstick tree
+    - sahjan
+    - shigru
+
+  Citrus paradisi:
+    - grapefruit
+    - grapefruit juice
+    - pomelo hybrid
+
+  Citrus aurantium:
+    - Seville orange
+    - bitter orange
+    - synephrine
+    - zhi shi
+
+  Citrus x sinensis:
+    - sweet orange
+    - orange juice
+    - Citrus sinensis
+
+  Punica granatum:
+    - pomegranate
+    - pomegranate juice
+    - anar
+
+  Brassica oleracea:
+    - broccoli
+    - cruciferous vegetables
+    - sulforaphane
+    - DIM
+    - diindolylmethane
+
+  Vitis vinifera:
+    - grape
+    - grape seed
+    - resveratrol
+    - grape juice
+
+  Glycine max:
+    - soy
+    - soybean
+    - soy isoflavones
+    - genistein
+    - daidzein
+
+  Linum usitatissimum:
+    - flaxseed
+    - linseed
+    - alsi
+    - flax oil
+
+  Coffea arabica:
+    - coffee
+    - arabica coffee
+
+  5-HTP:
+    - 5-HTP
+    - 5-hydroxytryptophan
+    - oxitriptan
+
+  SAMe:
+    - SAMe
+    - S-adenosylmethionine
+    - S-adenosyl-L-methionine
+    - ademetionine
+
+  melatonin:
+    - melatonin
+
+  vitamin K:
+    - vitamin K
+    - vitamin K1
+    - vitamin K2
+    - phylloquinone
+    - menaquinone
+    - phytonadione
+
+  vitamin E:
+    - vitamin E
+    - alpha-tocopherol
+    - tocopherol
+
+  fish oil:
+    - fish oil
+    - omega-3
+    - omega-3 fatty acids
+    - EPA
+    - DHA
+
+  coenzyme Q10:
+    - coenzyme Q10
+    - CoQ10
+    - ubiquinone
+    - ubiquinol
+
+  calcium:
+    - calcium
+    - calcium carbonate
+    - calcium citrate
+
+  magnesium:
+    - magnesium
+    - magnesium glycinate
+    - magnesium oxide
+    - magnesium citrate
+
+ambiguous:
+  brahmi:
+    targets:
+      - Bacopa monnieri
+      - Centella asiatica
+    note: "brahmi refers to Bacopa monnieri in South India and Centella asiatica in North India"
+
+  ginseng:
+    targets:
+      - Panax ginseng
+      - Panax quinquefolius
+      - Eleutherococcus senticosus
+    flagged_targets:
+      - Eleutherococcus senticosus
+    note: "ginseng may refer to Asian ginseng (Panax ginseng), American ginseng (Panax quinquefolius), or Siberian ginseng (Eleutherococcus senticosus, distinct genus)"
+
+  cinnamon:
+    targets:
+      - Cinnamomum verum
+      - Cinnamomum cassia
+    note: "cinnamon may refer to Ceylon cinnamon (Cinnamomum verum) or cassia cinnamon (Cinnamomum cassia)"
+
+  orange:
+    targets:
+      - Citrus aurantium
+      - Citrus x sinensis
+    note: "orange may refer to bitter/Seville orange (Citrus aurantium) or sweet orange (Citrus x sinensis)"

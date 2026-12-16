@@ -7,6 +7,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 import yaml
+
 from herbrx.normalize.linker import EntityLinker
 from herbrx.normalize.synonyms import build_entity_catalog, normalize_text
 

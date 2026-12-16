@@ -1,9 +1,10 @@
 """Smoke tests for package import, settings defaults, and CLI."""
 
+from typer.testing import CliRunner
+
 import herbrx
 from herbrx.cli import app
 from herbrx.common.settings import Settings
-from typer.testing import CliRunner
 
 runner = CliRunner()
 

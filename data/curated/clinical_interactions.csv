@@ -1,0 +1,7 @@
+source_entity_id,target_entity_id,relationship_type,severity_hint,evidence_level,mechanism_summary,citation,notes
+botanical:camellia_sinensis,drug:rosuvastatin,INTERACTS_WITH,moderate,CLINICAL_PK,Green tea/EGCG reduces rosuvastatin exposure via OATP1B1 inhibition,PMID:32407265,Human PK study
+# TODO: botanical:hypericum_perforatum,drug:midazolam,INTERACTS_WITH,major,CLINICAL_PK,St John's wort induces CYP3A4 via PXR,Needs verified human PK PMID
+# TODO: botanical:hypericum_perforatum,drug:warfarin,INTERACTS_WITH,major,CLINICAL_PK,St John's wort induces CYP2C9/CYP3A4 reducing warfarin exposure,Needs verified human PK PMID
+# TODO: botanical:hypericum_perforatum,drug_class:SSRI,INTERACTS_WITH,major,CLINICAL_TRIAL,Additive serotonergic risk,Needs verified clinical PMID
+# TODO: food:citrus_paradisi,drug:simvastatin,INTERACTS_WITH,major,CLINICAL_PK,Grapefruit furanocoumarins inhibit intestinal CYP3A4,Needs verified human PK PMID
+# TODO: botanical:cannabis_sativa,drug:clobazam,INTERACTS_WITH,major,CLINICAL_PK,CBD inhibits CYP2C19,Needs verified clinical PMID

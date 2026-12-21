@@ -1,0 +1,4 @@
+# Holdout INTERACTS_WITH edges excluded during evaluation graph builds.
+# Generate with: uv run herbrx graph holdout-sample --frac 0.3 --seed 42
+
+holdout_edges: []

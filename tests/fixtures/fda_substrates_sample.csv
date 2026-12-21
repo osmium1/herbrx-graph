@@ -1,0 +1,5 @@
+drug_name,protein_symbol,role,fm,citation
+midazolam,CYP3A4,sensitive,0.9,FDA DDI Table
+simvastatin,CYP3A4,sensitive,,FDA DDI Table
+warfarin,CYP2C9,moderate sensitive,0.85,FDA DDI Table
+digoxin,ABCB1,minor,,FDA DDI Table

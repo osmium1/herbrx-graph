@@ -1,0 +1,5 @@
+BindingDB Ligand Name	Ligand SMILES	Ligand InChI Key	Target Source Organism According to Curator or DataSource	UniProt (SwissProt) Primary ID of Target Chain	Ki (nM)	IC50 (nM)	PMID
+Curcumin	COC1=C(C=CC(=C1)C=CC(=O)CC(=O)C=CC2=CC(=C(C=C2)O)OC)O	VFLDPWHFBUODDF-UHFFFAOYSA-N	Homo sapiens	P08684		5000	123456
+Curcumin	COC1=C(C=CC(=C1)C=CC(=O)CC(=O)C=CC2=CC(=C(C=C2)O)OC)O	VFLDPWHFBUODDF-UHFFFAOYSA-N	Homo sapiens	P08684		2000	123457
+Curcumin	COC1=C(C=CC(=C1)C=CC(=O)CC(=O)C=CC2=CC(=C(C=C2)O)OC)O	VFLDPWHFBUODDF-UHFFFAOYSA-N	Homo sapiens	P08684		>10000	123458
+Curcumin	COC1=C(C=CC(=C1)C=CC(=O)CC(=O)C=CC2=CC(=C(C=C2)O)OC)O	VFLDPWHFBUODDF-UHFFFAOYSA-N	Rattus norvegicus	P08684		100	123459

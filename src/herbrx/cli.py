@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Annotated
 
 import httpx
 import typer
@@ -11,6 +12,12 @@ from neo4j import GraphDatabase
 
 from herbrx import __version__
 from herbrx.common.settings import get_settings
+from herbrx.graph.client import GraphClient
+from herbrx.graph.loaders.clinical import (
+    CLINICAL_INTERACTIONS_DEFAULT,
+    HOLDOUT_DEFAULT,
+    sample_holdout_edges,
+)
 from herbrx.normalize.linker import EntityLinker
 from herbrx.normalize.synonyms import build_entity_catalog
 
@@ -19,6 +26,8 @@ app = typer.Typer(
     help="Herb/food/supplement-drug interaction checker using mechanistic GraphRAG.",
     no_args_is_help=True,
 )
+graph_app = typer.Typer(help="Neo4j knowledge graph initialization, build, holdout, and stats.")
+app.add_typer(graph_app, name="graph")
 
 
 @app.command()
@@ -70,11 +79,10 @@ def doctor() -> None:
 
 @app.command("build-entities")
 def build_entities(
-    offline: bool = typer.Option(
-        False,
-        "--offline",
-        help="Skip external RxNorm and NCBI Taxonomy API calls.",
-    ),
+    offline: Annotated[
+        bool,
+        typer.Option("--offline", help="Skip external RxNorm and NCBI Taxonomy API calls."),
+    ] = False,
 ) -> None:
     """Build entities.parquet, synonyms.parquet, unresolved.csv, and coverage report."""
     result = build_entity_catalog(resolve_external=not offline)
@@ -95,8 +103,10 @@ def _load_fuzzy_threshold(models_cfg_path: Path = Path("configs/models.yaml")) -
 
 @app.command()
 def link(
-    text: str = typer.Argument(..., help="Entity mention text to link."),
-    type_hint: str | None = typer.Option(None, "--type", help="Optional entity_type filter."),
+    text: Annotated[str, typer.Argument(help="Entity mention text to link.")],
+    type_hint: Annotated[
+        str | None, typer.Option("--type", help="Optional entity_type filter.")
+    ] = None,
 ) -> None:
     """Link a mention to canonical HerbRx entities."""
     settings = get_settings()
@@ -112,3 +122,67 @@ def link(
             f"  - {cand.entity_id} | {cand.canonical_name} "
             f"({cand.entity_type}) | score={cand.score:.4f} | method={cand.method}"
         )
+
+
+@graph_app.command("init")
+def graph_init() -> None:
+    """Apply Neo4j constraints and indexes from schema.cypher."""
+    with GraphClient.from_settings() as client:
+        n_stmts = client.init_schema()
+    typer.echo(f"Applied {n_stmts} schema statements to Neo4j.")
+
+
+@graph_app.command("build")
+def graph_build(
+    holdout: Annotated[
+        bool,
+        typer.Option("--holdout", help="Exclude INTERACTS_WITH edges listed in holdout file."),
+    ] = False,
+    holdout_file: Annotated[
+        Path,
+        typer.Option("--holdout-file", help="Path to holdout YAML file."),
+    ] = HOLDOUT_DEFAULT,
+    allow_pubchem: Annotated[
+        bool,
+        typer.Option("--allow-pubchem", help="Enable PubChem PUG-REST fallback for InChIKey."),
+    ] = False,
+) -> None:
+    """Build or update the Neo4j knowledge graph idempotently."""
+    with GraphClient.from_settings() as client:
+        summary = client.build_graph(
+            use_holdout=holdout,
+            holdout_file=holdout_file,
+            allow_pubchem=allow_pubchem,
+        )
+    typer.echo(f"Graph build complete: {summary}")
+
+
+@graph_app.command("holdout-sample")
+def graph_holdout_sample(
+    frac: Annotated[float, typer.Option("--frac", help="Fraction of edges to sample.")] = 0.3,
+    seed: Annotated[int, typer.Option("--seed", help="Random seed.")] = 42,
+    output: Annotated[
+        Path, typer.Option("--output", help="Output holdout YAML.")
+    ] = HOLDOUT_DEFAULT,
+) -> None:
+    """Sample holdout INTERACTS_WITH edges from clinical_interactions.csv."""
+    sampled = sample_holdout_edges(
+        clinical_path=CLINICAL_INTERACTIONS_DEFAULT,
+        output_path=output,
+        frac=frac,
+        seed=seed,
+    )
+    typer.echo(f"Sampled {len(sampled)} holdout edge(s) -> {output}")
+
+
+@graph_app.command("stats")
+def graph_stats() -> None:
+    """Compute Neo4j graph statistics and write docs/reports/graph_stats.md."""
+    with GraphClient.from_settings() as client:
+        stats = client.compute_stats()
+    typer.echo(f"Nodes: {stats.node_counts}")
+    typer.echo(f"Edges: {stats.edge_counts}")
+    typer.echo(f"Orphans: {stats.orphan_node_count}")
+    typer.echo(f"Edges missing evidence_id: {stats.edges_missing_evidence_id}")
+    if stats.edges_missing_evidence_id > 0:
+        raise typer.Exit(code=1)

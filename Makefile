@@ -11,7 +11,7 @@ help:
 	@echo "  test         Run pytest"
 	@echo "  doctor       Check Neo4j and Qdrant connectivity"
 	@echo "  ingest       Run offline-safe entity catalog build and show manual steps"
-	@echo "  build-graph  Build Neo4j knowledge graph (not implemented yet)"
+	@echo "  build-graph    Initialize Neo4j schema and build knowledge graph"
 	@echo "  build-index  Build Qdrant vector index (not implemented yet)"
 	@echo "  eval           Run evaluation suite (not implemented yet)"
 	@echo "  gold-validate  Validate eval/gold/gold.jsonl"
@@ -47,7 +47,8 @@ ingest:
 	@echo "Pending manual steps: see docs/MANUAL_STEPS.md"
 
 build-graph:
-	@echo "not implemented yet"
+	uv run herbrx graph init
+	uv run herbrx graph build
 
 build-index:
 	@echo "not implemented yet"

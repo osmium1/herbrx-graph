@@ -1,5 +1,5 @@
 nr_uniprot_id,nr_symbol,target_uniprot_id,target_symbol,evidence_level,citation,notes
+O75469,NR1I2,P08183,ABCB1,CURATED_SEED,PMID:41106060,PXR activation upregulates ABCB1/P-gp
 # TODO: O75469,NR1I2,P08684,CYP3A4,CURATED_SEED,,Needs verified PXR->CYP3A4 primary/review PMID
-# TODO: O75469,NR1I2,P08183,ABCB1,CURATED_SEED,,Needs verified PXR->ABCB1 primary/review PMID
 # TODO: O75469,NR1I2,P11712,CYP2C9,CURATED_SEED,,Needs verified PXR->CYP2C9 primary/review PMID
 # TODO: P35869,AHR,P05177,CYP1A2,CURATED_SEED,,Needs verified AHR->CYP1A2 primary/review PMID

@@ -1,32 +1,62 @@
 # Rule-based evidence grading and severity configuration
 # Severity is computed deterministically in src/herbrx/grading/, never by an LLM.
+#
+# Reference:
+#   FDA Guidance for Industry: In Vitro Drug Interaction Studies — Cytochrome P450
+#   Enzyme- and Transporter-Mediated Drug Interactions (January 2020),
+#   Section III.B (CYP Inhibition: Basic Models R1, R1,gut, R2),
+#   Section III.C (CYP Induction: Basic Model R3),
+#   Section IV.A (Transporter Inhibition: P-gp and BCRP Igut/IC50 >= 10).
 
-# TODO: Cite FDA In Vitro Drug Interaction Studies — Cytochrome P450 Enzyme- and
-# Transporter-Mediated Drug Interactions Guidance for Industry (2020) for fold-change
-# and AUC ratio thresholds.
-pk_thresholds:
-  auc_ratio_minor: 1.25
-  auc_ratio_moderate: 2.0
-  auc_ratio_major: 5.0
-  ic50_ki_micromolar_cutoff: 10.0
+pk_models:
+  reversible_systemic:
+    # R1 = 1 + (Imax,u / Ki,u); flag if R1 >= 1.02 (FDA 2020, Sec. III.B.2)
+    r1_cutoff: 1.02
+  reversible_gut_cyp3a:
+    # Igut = dose / 250 mL; R1,gut = 1 + (Igut / Ki,u) or Igut/Ki >= 11 (FDA 2020, Sec. III.B.2)
+    gut_volume_ml: 250.0
+    igut_ki_cutoff: 11.0
+  reversible_gut_transporter:
+    # P-gp / BCRP: Igut / IC50 >= 10 (FDA 2020, Sec. IV.A)
+    gut_volume_ml: 250.0
+    igut_ic50_cutoff: 10.0
+  time_dependent_inhibition:
+    # R2 = (kobs + kdeg) / kdeg; kobs = (kinact * 50 * Imax,u) / (KI + 50 * Imax,u)
+    # Flag if R2 >= 1.25 (FDA 2020, Sec. III.B.2)
+    r2_cutoff: 1.25
+    imax_multiplier: 50.0
+    default_kdeg_per_min: 0.00032  # verify: true (CYP3A4 hepatic t1/2 ~36h -> ln2/(36*60))
+  induction:
+    # R3 = 1 / (1 + d * Emax * 10 * Imax,u / (EC50 + 10 * Imax,u))
+    # Flag if R3 <= 0.8 with d = 1 (FDA 2020, Sec. III.C.2)
+    r3_cutoff: 0.8
+    d_scaling_factor: 1.0
+    imax_multiplier: 10.0
 
-# TODO: Cite FDA in vitro DDI guidance and clinical evidence hierarchy for tier ordering.
-evidence_tier_order:
-  - human_clinical_trial
-  - human_pk_study
-  - case_report_series
-  - animal_in_vivo
-  - in_vitro_mechanistic
-  - computational_prediction
+evidence_order:
+  - HUMAN_PK_STUDY
+  - HUMAN_CLINICAL
+  - LABEL
+  - CASE_REPORT
+  - FAERS_CAERS_SIGNAL
+  - IN_VITRO
+  - PREDICTED
 
-# TODO: Cite FDA in vitro DDI guidance when finalizing severity escalation rules.
+severity_tiers:
+  # Ordered highest -> lowest
+  - CRITICAL
+  - MAJOR
+  - MODERATE
+  - MINOR
+  - THEORETICAL
+  - NO_KNOWN_INTERACTION
+
 severity_rules:
-  contraindicated:
-    min_auc_ratio: 5.0
-    requires_narrow_therapeutic_index: true
-  major:
-    min_auc_ratio: 2.0
-  moderate:
-    min_auc_ratio: 1.25
-  minor:
-    min_auc_ratio: 1.0
+  # AUC ratio thresholds for clinical PK studies (FDA 2020, Sec. III/Clinical DDI)
+  auc_ratio_major: 5.0
+  auc_ratio_moderate: 2.0
+  auc_ratio_minor: 1.25
+  nti_escalates_moderate_to_major: true
+  in_vitro_cap_tier: THEORETICAL
+  predicted_cap_tier: THEORETICAL
+  show_by_default_min_tier: MINOR

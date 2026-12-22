@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Annotated
 
@@ -12,6 +13,8 @@ from neo4j import GraphDatabase
 
 from herbrx import __version__
 from herbrx.common.settings import get_settings
+from herbrx.grading.aggregate import aggregate_findings
+from herbrx.grading.severity import InteractionFinding
 from herbrx.graph.client import GraphClient
 from herbrx.graph.loaders.clinical import (
     CLINICAL_INTERACTIONS_DEFAULT,
@@ -236,3 +239,18 @@ def search_cmd(
             f"rrf={hit.score:.4f} rerank={rr} entities={hit.entity_ids}"
         )
         typer.echo(f"    {hit.text[:160].replace(chr(10), ' ')}...")
+
+
+@app.command("grade")
+def grade_cmd(
+    input_path: Annotated[
+        Path,
+        typer.Option("--input", "-i", help="Path to JSON file of InteractionFinding list."),
+    ],
+) -> None:
+    """Deterministically grade InteractionFinding records from a JSON file."""
+    raw = json.loads(input_path.read_text(encoding="utf-8"))
+    items = raw if isinstance(raw, list) else [raw]
+    findings = [InteractionFinding.model_validate(item) for item in items]
+    graded = aggregate_findings(findings)
+    typer.echo(json.dumps([g.model_dump(mode="json") for g in graded], indent=2))

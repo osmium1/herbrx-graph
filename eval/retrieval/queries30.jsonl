@@ -1,0 +1,30 @@
+{"query_id": "q01", "query": "St. John's wort hyperforin PXR induction CYP3A4 midazolam", "entity_ids": ["botanical:hypericum_perforatum", "drug:midazolam"], "expected_doc_ids": []}
+{"query_id": "q02", "query": "St. John's wort warfarin INR reduction CYP2C9", "entity_ids": ["botanical:hypericum_perforatum", "drug:warfarin"], "expected_doc_ids": []}
+{"query_id": "q03", "query": "St. John's wort cyclosporine transplant rejection ABCB1", "entity_ids": ["botanical:hypericum_perforatum", "drug:cyclosporine"], "expected_doc_ids": []}
+{"query_id": "q04", "query": "St. John's wort sertraline serotonin syndrome SSRI", "entity_ids": ["botanical:hypericum_perforatum", "drug:sertraline"], "expected_doc_ids": []}
+{"query_id": "q05", "query": "grapefruit juice bergamottin 6',7'-dihydroxybergamottin CYP3A4 simvastatin", "entity_ids": ["food:citrus_paradisi", "drug:simvastatin"], "expected_doc_ids": []}
+{"query_id": "q06", "query": "grapefruit juice atorvastatin intestinal CYP3A4 inhibition", "entity_ids": ["food:citrus_paradisi", "drug:atorvastatin"], "expected_doc_ids": []}
+{"query_id": "q07", "query": "grapefruit juice felodipine nifedipine bioavailability", "entity_ids": ["food:citrus_paradisi", "drug:felodipine"], "expected_doc_ids": []}
+{"query_id": "q08", "query": "Seville orange Citrus aurantium CYP3A4 P-glycoprotein interaction", "entity_ids": ["food:citrus_aurantium"], "expected_doc_ids": []}
+{"query_id": "q09", "query": "ginkgo biloba warfarin bleeding antiplatelet interaction", "entity_ids": ["botanical:ginkgo_biloba", "drug:warfarin"], "expected_doc_ids": []}
+{"query_id": "q10", "query": "ginkgo biloba clopidogrel aspirin bleeding risk", "entity_ids": ["botanical:ginkgo_biloba", "drug:clopidogrel"], "expected_doc_ids": []}
+{"query_id": "q11", "query": "garlic Allium sativum ritonavir saquinavir CYP3A4 P-gp", "entity_ids": ["botanical:allium_sativum", "drug:ritonavir"], "expected_doc_ids": []}
+{"query_id": "q12", "query": "garlic warfarin antiplatelet bleeding coagulation", "entity_ids": ["botanical:allium_sativum", "drug:warfarin"], "expected_doc_ids": []}
+{"query_id": "q13", "query": "green tea EGCG epigallocatechin gallate rosuvastatin OATP1B1 SLCO1B1", "entity_ids": ["botanical:camellia_sinensis", "drug:rosuvastatin"], "expected_doc_ids": []}
+{"query_id": "q14", "query": "green tea nadolol OATP1A2 intestinal absorption", "entity_ids": ["botanical:camellia_sinensis"], "expected_doc_ids": []}
+{"query_id": "q15", "query": "milk thistle silybin silymarin CYP2C9 losartan warfarin", "entity_ids": ["botanical:silybum_marianum", "drug:losartan"], "expected_doc_ids": []}
+{"query_id": "q16", "query": "black pepper piperine CYP3A4 ABCB1 P-gp bioavailability enhancer", "entity_ids": ["botanical:piper_nigrum"], "expected_doc_ids": []}
+{"query_id": "q17", "query": "turmeric curcumin CYP2C9 CYP3A4 drug interaction", "entity_ids": ["botanical:curcuma_longa"], "expected_doc_ids": []}
+{"query_id": "q18", "query": "cannabidiol CBD clobazam CYP2C19 inhibition", "entity_ids": ["botanical:cannabis_sativa"], "expected_doc_ids": []}
+{"query_id": "q19", "query": "cannabidiol tacrolimus everolimus CYP3A4 trough concentration", "entity_ids": ["botanical:cannabis_sativa", "drug:tacrolimus"], "expected_doc_ids": []}
+{"query_id": "q20", "query": "Asian ginseng Panax ginseng warfarin INR interaction", "entity_ids": ["botanical:panax_ginseng", "drug:warfarin"], "expected_doc_ids": []}
+{"query_id": "q21", "query": "kava Piper methysticum alprazolam CNS depression hepatotoxicity", "entity_ids": ["botanical:piper_methysticum", "drug:alprazolam"], "expected_doc_ids": []}
+{"query_id": "q22", "query": "valerian benzodiazepine sedative additive CNS depression", "entity_ids": ["botanical:valeriana_officinalis"], "expected_doc_ids": []}
+{"query_id": "q23", "query": "echinacea caffeine CYP1A2 midazolam CYP3A4 pharmacokinetics", "entity_ids": ["botanical:echinacea_purpurea", "drug:caffeine"], "expected_doc_ids": []}
+{"query_id": "q24", "query": "licorice glycyrrhizin furosemide hypokalemia digoxin toxicity", "entity_ids": ["botanical:glycyrrhiza_glabra", "drug:digoxin"], "expected_doc_ids": []}
+{"query_id": "q25", "query": "danshen Salvia miltiorrhiza warfarin bleeding pharmacokinetics", "entity_ids": ["botanical:salvia_miltiorrhiza", "drug:warfarin"], "expected_doc_ids": []}
+{"query_id": "q26", "query": "cranberry juice warfarin CYP2C9 INR interaction", "entity_ids": ["botanical:vaccinium_macrocarpon", "drug:warfarin"], "expected_doc_ids": []}
+{"query_id": "q27", "query": "ashwagandha Withania somnifera levothyroxine thyroid hormone", "entity_ids": ["botanical:withania_somnifera", "drug:levothyroxine"], "expected_doc_ids": []}
+{"query_id": "q28", "query": "calcium magnesium levothyroxine ciprofloxacin chelation absorption", "entity_ids": ["supplement:calcium", "drug:levothyroxine"], "expected_doc_ids": []}
+{"query_id": "q29", "query": "vitamin K phylloquinone warfarin antagonism INR", "entity_ids": ["supplement:vitamin_k", "drug:warfarin"], "expected_doc_ids": []}
+{"query_id": "q30", "query": "5-HTP fluoxetine sertraline serotonin syndrome", "entity_ids": ["supplement:5_htp", "drug:fluoxetine"], "expected_doc_ids": []}

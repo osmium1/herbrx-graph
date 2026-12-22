@@ -12,7 +12,7 @@ help:
 	@echo "  doctor       Check Neo4j and Qdrant connectivity"
 	@echo "  ingest       Run offline-safe entity catalog build and show manual steps"
 	@echo "  build-graph    Initialize Neo4j schema and build knowledge graph"
-	@echo "  build-index  Build Qdrant vector index (not implemented yet)"
+	@echo "  build-index    Chunk local corpus and build Qdrant hybrid index"
 	@echo "  eval           Run evaluation suite (not implemented yet)"
 	@echo "  gold-validate  Validate eval/gold/gold.jsonl"
 	@echo "  demo         Launch demo UI (not implemented yet)"
@@ -51,7 +51,7 @@ build-graph:
 	uv run herbrx graph build
 
 build-index:
-	@echo "not implemented yet"
+	uv run herbrx build-index
 
 eval:
 	@echo "not implemented yet"

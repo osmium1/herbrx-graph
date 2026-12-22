@@ -20,6 +20,9 @@ from herbrx.graph.loaders.clinical import (
 )
 from herbrx.normalize.linker import EntityLinker
 from herbrx.normalize.synonyms import build_entity_catalog
+from herbrx.vector.chunking import MentionTagger
+from herbrx.vector.indexer import QdrantIndexer, load_all_corpus_documents
+from herbrx.vector.search import HybridSearcher
 
 app = typer.Typer(
     name="herbrx",
@@ -186,3 +189,50 @@ def graph_stats() -> None:
     typer.echo(f"Edges missing evidence_id: {stats.edges_missing_evidence_id}")
     if stats.edges_missing_evidence_id > 0:
         raise typer.Exit(code=1)
+
+
+@app.command("build-index")
+def build_index(
+    corpus_dir: Annotated[
+        Path, typer.Option("--corpus-dir", help="Directory with corpus *.jsonl files.")
+    ] = Path("data/raw/corpus"),
+    max_tokens: Annotated[
+        int, typer.Option("--max-tokens", help="Maximum tokens per child chunk.")
+    ] = 200,
+) -> None:
+    """Chunk local corpus documents and upsert hybrid vectors into Qdrant."""
+    docs = load_all_corpus_documents(corpus_dir)
+    tagger = MentionTagger.from_parquet()
+    indexer = QdrantIndexer.from_settings()
+    summary = indexer.build_from_documents(docs, tagger=tagger, max_tokens=max_tokens)
+    typer.echo(f"Index build complete: {summary}")
+
+
+@app.command("search")
+def search_cmd(
+    query: Annotated[str, typer.Argument(help="Search query text.")],
+    entities: Annotated[
+        list[str] | None,
+        typer.Option("--entities", "-e", help="Filter by entity_id (repeatable)."),
+    ] = None,
+    top_k: Annotated[int, typer.Option("--top-k", "-k", help="Number of results.")] = 5,
+    no_rerank: Annotated[bool, typer.Option("--no-rerank", help="Skip BGE reranker.")] = False,
+) -> None:
+    """Run hybrid Qdrant search with entity filtering and BGE reranking."""
+    searcher = HybridSearcher.from_settings()
+    hits = searcher.search(
+        query,
+        entity_ids=entities or None,
+        top_k=top_k,
+        rerank=not no_rerank,
+    )
+    if not hits:
+        typer.echo("No results found.")
+        return
+    for rank, hit in enumerate(hits, start=1):
+        rr = f"{hit.rerank_score:.4f}" if hit.rerank_score is not None else "n/a"
+        typer.echo(
+            f"[{rank}] {hit.doc_id} ({hit.source} | {hit.section}) "
+            f"rrf={hit.score:.4f} rerank={rr} entities={hit.entity_ids}"
+        )
+        typer.echo(f"    {hit.text[:160].replace(chr(10), ' ')}...")

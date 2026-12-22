@@ -227,8 +227,7 @@ class GraphClient:
         """Compute node/edge counts, evidence_level breakdown, orphan nodes, and missing IDs."""
         with self.driver.session() as session:
             node_rows = session.run(
-                "MATCH (n) UNWIND labels(n) AS label "
-                "RETURN label, count(*) AS cnt ORDER BY label"
+                "MATCH (n) UNWIND labels(n) AS label RETURN label, count(*) AS cnt ORDER BY label"
             ).data()
             edge_rows = session.run(
                 "MATCH ()-[r]->() RETURN type(r) AS rel_type, count(*) AS cnt ORDER BY rel_type"

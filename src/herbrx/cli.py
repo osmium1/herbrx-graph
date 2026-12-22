@@ -21,8 +21,11 @@ from herbrx.graph.loaders.clinical import (
     HOLDOUT_DEFAULT,
     sample_holdout_edges,
 )
+from herbrx.llm.client import LLMClient
 from herbrx.normalize.linker import EntityLinker
 from herbrx.normalize.synonyms import build_entity_catalog
+from herbrx.pipeline.graph import build_pipeline
+from herbrx.pipeline.state import PipelineState
 from herbrx.vector.chunking import MentionTagger
 from herbrx.vector.indexer import QdrantIndexer, load_all_corpus_documents
 from herbrx.vector.search import HybridSearcher
@@ -254,3 +257,72 @@ def grade_cmd(
     findings = [InteractionFinding.model_validate(item) for item in items]
     graded = aggregate_findings(findings)
     typer.echo(json.dumps([g.model_dump(mode="json") for g in graded], indent=2))
+
+
+@app.command("ask")
+def ask_cmd(
+    query: Annotated[str, typer.Argument(help="Free-text question or regimen.")],
+    as_json: Annotated[bool, typer.Option("--json", help="Print full JSON state.")] = False,
+) -> None:
+    """Check herb/food/supplement-drug interactions using the 7-step LangGraph pipeline."""
+    settings = get_settings()
+    llm = LLMClient(model=settings.LLM_EXPLAIN_MODEL)
+    linker = EntityLinker.from_parquet(
+        fuzzy_threshold=_load_fuzzy_threshold(),
+        embedding_model_name=settings.EMBEDDING_MODEL,
+        enable_embeddings=False,
+    )
+
+    graph_client: GraphClient | None = None
+    try:
+        gc = GraphClient.from_settings()
+        gc.driver.verify_connectivity()
+        graph_client = gc
+    except Exception:
+        graph_client = None
+
+    searcher: HybridSearcher | None = None
+    try:
+        sr = HybridSearcher.from_settings()
+        sr.client.get_collections()
+        searcher = sr
+    except Exception:
+        searcher = None
+
+    try:
+        workflow = build_pipeline(
+            llm=llm,
+            linker=linker,
+            graph_client=graph_client,
+            searcher=searcher,
+        )
+        raw_state = workflow.invoke(PipelineState(raw_input=query))
+        final_state = PipelineState.model_validate(raw_state)
+    finally:
+        if graph_client is not None:
+            graph_client.close()
+
+    if as_json:
+        typer.echo(final_state.model_dump_json(indent=2))
+        return
+
+    ans = final_state.answer
+    if ans is None:
+        typer.echo("No answer produced.")
+        return
+
+    typer.echo(f"Notice: {ans.notice}\n")
+    if ans.clarifying_questions:
+        typer.echo("Clarifying questions:")
+        for q in ans.clarifying_questions:
+            typer.echo(f"  ? {q}")
+        typer.echo("")
+    for pair in ans.pairs:
+        typer.echo(f"[{pair.stated_severity}] {pair.agent_id} + {pair.drug_id}")
+        typer.echo(f"  {pair.summary}")
+        if pair.cited_ids:
+            typer.echo(f"  Citations: {', '.join(pair.cited_ids)}")
+    if ans.questions_to_ask_pharmacist:
+        typer.echo("\nQuestions to ask your pharmacist:")
+        for q in ans.questions_to_ask_pharmacist:
+            typer.echo(f"  - {q}")

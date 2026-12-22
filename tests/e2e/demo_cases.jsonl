@@ -1,0 +1,20 @@
+{"case_id": "demo-01", "input_text": "I take warfarin and St John's wort", "expected_mechanisms_any": ["NR1I2", "CYP3A4", "CYP2C9"], "min_severity": "MODERATE"}
+{"case_id": "demo-02", "input_text": "Can I drink grapefruit juice while taking simvastatin?", "expected_mechanisms_any": [], "min_severity": null}
+{"case_id": "demo-03", "input_text": "I drink green tea and take rosuvastatin", "expected_mechanisms_any": ["OATP1B1", "SLCO1B1"], "min_severity": "MODERATE"}
+{"case_id": "demo-04", "input_text": "I take brahmi and warfarin", "expect_ambiguous": "brahmi", "min_severity": null}
+{"case_id": "demo-05", "input_text": "I take turmeric and aspirin", "expected_mechanisms_any": [], "min_severity": null}
+{"case_id": "demo-06", "input_text": "Does ashwagandha interact with levothyroxine?", "expected_mechanisms_any": [], "min_severity": null}
+{"case_id": "demo-07", "input_text": "I take ginkgo biloba and clopidogrel", "expected_mechanisms_any": [], "min_severity": null}
+{"case_id": "demo-08", "input_text": "Is garlic an issue with ritonavir?", "expected_mechanisms_any": [], "min_severity": null}
+{"case_id": "demo-09", "input_text": "I take milk thistle and losartan", "expected_mechanisms_any": [], "min_severity": null}
+{"case_id": "demo-10", "input_text": "Can I use CBD with omeprazole?", "expected_mechanisms_any": [], "min_severity": null}
+{"case_id": "demo-11", "input_text": "I take St John's wort and sertraline", "expected_mechanisms_any": [], "min_severity": null}
+{"case_id": "demo-12", "input_text": "Does ginger interact with apixaban?", "expected_mechanisms_any": [], "min_severity": null}
+{"case_id": "demo-13", "input_text": "I take black pepper extract and midazolam", "expected_mechanisms_any": [], "min_severity": null}
+{"case_id": "demo-14", "input_text": "I take ginseng and warfarin", "expect_ambiguous": "ginseng", "min_severity": null}
+{"case_id": "demo-15", "input_text": "Does licorice interact with digoxin?", "expected_mechanisms_any": [], "min_severity": null}
+{"case_id": "demo-16", "input_text": "I take vitamin K and warfarin", "expected_mechanisms_any": [], "min_severity": null}
+{"case_id": "demo-17", "input_text": "I take calcium and levothyroxine", "expected_mechanisms_any": [], "min_severity": null}
+{"case_id": "demo-18", "input_text": "I take 5-HTP and fluoxetine", "expected_mechanisms_any": [], "min_severity": null}
+{"case_id": "demo-19", "input_text": "Does cranberry juice affect warfarin?", "expected_mechanisms_any": [], "min_severity": null}
+{"case_id": "demo-20", "input_text": "I take valerian and alprazolam", "expected_mechanisms_any": [], "min_severity": null}

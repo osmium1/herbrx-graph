@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-23T11:07:06Z",
+  "scope_yaml_sha256": "d6c11b7926ef334c9f907a9b37559f4078cc6d2968b66c8e6551b13fbe67cbda",
+  "total_cases": 75,
+  "quotas": {
+    "HIGH_RISK": 25,
+    "MULTI_HOP_NOVEL": 15,
+    "NO_DOC": 20,
+    "PD_CLASS": 15
+  }
+}

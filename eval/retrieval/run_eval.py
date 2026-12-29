@@ -9,6 +9,7 @@ from typing import Annotated
 import typer
 from pydantic import BaseModel, Field
 
+from eval.gold.finalise import load_cited_pmids
 from herbrx.vector.search import HybridSearcher
 
 app = typer.Typer(help="Run Hit@5 and MRR evaluation on eval/retrieval/queries30.jsonl.")
@@ -62,6 +63,7 @@ def evaluate_retrieval(
     queries_path: Path = Path("eval/retrieval/queries30.jsonl"),
     searcher: HybridSearcher | None = None,
     top_k: int = 5,
+    exclude_pmids: set[int] | None = None,
 ) -> RetrievalMetrics:
     """Load queries30.jsonl, run HybridSearcher on labeled rows, and compute Hit@5 / MRR."""
     queries = [
@@ -80,12 +82,14 @@ def evaluate_retrieval(
         )
 
     active_searcher = searcher or HybridSearcher.from_settings()
+    excluded = load_cited_pmids() if exclude_pmids is None else exclude_pmids
     rankings: list[tuple[list[str], list[str]]] = []
     for q in labeled:
         hits = active_searcher.search(
             q.query,
             entity_ids=q.entity_ids or None,
             top_k=max(top_k, 10),
+            exclude_pmids=excluded,
         )
         rankings.append(([h.doc_id for h in hits], q.expected_doc_ids))
 

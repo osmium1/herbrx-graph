@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from collections.abc import Collection
 from typing import Any
 
 from pydantic import BaseModel, Field
 from qdrant_client import QdrantClient
 from qdrant_client.models import (
+    Condition,
     FieldCondition,
     Filter,
     Fusion,
@@ -37,6 +39,23 @@ class SearchHit(BaseModel):
     year: int | None = None
     entity_ids: list[str] = Field(default_factory=list)
     evidence_level_hint: str = ""
+
+
+def _build_filter(
+    entity_ids: list[str] | None, exclude_pmids: Collection[str | int] | None
+) -> Filter | None:
+    """Combine an entity_ids match with a must-not on cited PMIDs."""
+    must: list[Condition] | None = (
+        [FieldCondition(key="entity_ids", match=MatchAny(any=entity_ids))] if entity_ids else None
+    )
+    must_not: list[Condition] | None = (
+        [FieldCondition(key="pmid", match=MatchAny(any=sorted({str(p) for p in exclude_pmids})))]
+        if exclude_pmids
+        else None
+    )
+    if must is None and must_not is None:
+        return None
+    return Filter(must=must, must_not=must_not)
 
 
 class HybridSearcher:
@@ -74,21 +93,16 @@ class HybridSearcher:
         prefetch_limit: int = 30,
         rerank: bool = True,
         dense_only: bool = False,
+        exclude_pmids: Collection[str | int] | None = None,
     ) -> list[SearchHit]:
-        """Run hybrid RRF search (or dense-only), filter by entity_ids, and rerank top 30."""
+        """Run hybrid RRF search (or dense-only), filter by entity_ids, and rerank top 30.
+
+        ``exclude_pmids`` removes chunks of those PubMed records (used so that PMIDs cited by
+        the gold set are never retrieved during evaluation runs).
+        """
         vec = self.encoder.encode_batch([query])[0]
-        query_filter = (
-            Filter(
-                must=[
-                    FieldCondition(
-                        key="entity_ids",
-                        match=MatchAny(any=entity_ids),
-                    )
-                ]
-            )
-            if entity_ids
-            else None
-        )
+        query_filter = _build_filter(entity_ids, exclude_pmids)
+        excluded = {str(p) for p in exclude_pmids or ()}
 
         if dense_only:
             response = self.client.query_points(
@@ -124,7 +138,11 @@ class HybridSearcher:
                 with_payload=True,
             )
 
-        points = response.points or []
+        points = [
+            pt
+            for pt in (response.points or [])
+            if str((pt.payload or {}).get("pmid")) not in excluded
+        ]
         if not points:
             return []
 

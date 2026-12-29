@@ -6,6 +6,8 @@ Herb/food/supplement-drug interaction checker using mechanistic GraphRAG (Neo4j 
 
 > **Notice:** Educational research prototype, not medical advice. Always consult a qualified healthcare professional before making clinical or medication decisions.
 
+> **Gold set:** Gold labels are LLM-assisted from PubMed/MSK lookups and are indicative, not clinical-grade; unclear pairs were dropped, so the set skews to well-documented interactions.
+
 ## Architecture
 
 HerbRx combines a Neo4j mechanistic knowledge graph, a Qdrant literature/label vector index, deterministic rule-based grading, and a 7-step LangGraph workflow:

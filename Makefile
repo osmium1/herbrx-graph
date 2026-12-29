@@ -1,4 +1,4 @@
-.PHONY: help install up down lint format typecheck test doctor ingest build-graph build-index eval gold-validate demo all
+.PHONY: help install up down lint format typecheck test doctor ingest build-graph build-index eval gold-validate gold-finalise demo all
 
 help:
 	@echo "Available targets:"
@@ -15,6 +15,7 @@ help:
 	@echo "  build-index    Chunk local corpus and build Qdrant hybrid index"
 	@echo "  eval           Run evaluation suite (not implemented yet)"
 	@echo "  gold-validate  Validate eval/gold/gold.jsonl"
+	@echo "  gold-finalise  Rebuild gold.jsonl from input_A + output_B (offline), validate, report"
 	@echo "  demo         Launch demo UI (not implemented yet)"
 	@echo "  all          Run full pipeline (not implemented yet)"
 
@@ -58,6 +59,12 @@ eval:
 
 gold-validate:
 	uv run python -m eval.gold.validate validate
+
+gold-finalise:
+	uv run python -m eval.gold.finalise build
+	uv run python -m eval.gold.make_noisy_variants
+	uv run python -m eval.gold.validate validate
+	uv run python -m eval.gold.finalise report
 
 demo:
 	@echo "not implemented yet"

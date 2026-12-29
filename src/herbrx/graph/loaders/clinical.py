@@ -18,6 +18,7 @@ from herbrx.graph.loaders.common import (
 )
 
 CLINICAL_INTERACTIONS_DEFAULT = Path("data/curated/clinical_interactions.csv")
+CLINICAL_EXTRACTED_DEFAULT = Path("data/curated/clinical_interactions_extracted.csv")
 HOLDOUT_DEFAULT = Path("configs/holdout.yaml")
 
 
@@ -93,13 +94,35 @@ def load_clinical_interactions(
     *,
     clinical_path: Path = CLINICAL_INTERACTIONS_DEFAULT,
     holdout_keys: set[tuple[str, str]] | None = None,
+    extracted_path: Path = CLINICAL_EXTRACTED_DEFAULT,
 ) -> dict[str, int]:
-    """Load INTERACTS_WITH and ASSOCIATED_WITH edges, excluding holdout_keys."""
+    """Load INTERACTS_WITH and ASSOCIATED_WITH edges, excluding holdout_keys.
+
+    Rows from ``extracted_path`` (label-extracted interactions) are merged in; a curated row for
+    the same (source, relationship, target) wins. Extracted rows keep their own ``source`` and
+    ``evidence_id`` columns.
+    """
     holdout = holdout_keys or set()
     if holdout:
         remove_holdout_edges(driver, holdout)
 
     rows = read_curated_csv(clinical_path)
+    curated_keys = {
+        (
+            r["source_entity_id"].strip(),
+            r.get("relationship_type", "INTERACTS_WITH").strip(),
+            r["target_entity_id"].strip(),
+        )
+        for r in rows
+    }
+    for extra in read_curated_csv(extracted_path):
+        key = (
+            extra["source_entity_id"].strip(),
+            extra.get("relationship_type", "INTERACTS_WITH").strip(),
+            extra["target_entity_id"].strip(),
+        )
+        if key not in curated_keys:
+            rows.append(extra)
     if not rows:
         return {"INTERACTS_WITH": 0, "ASSOCIATED_WITH": 0}
 
@@ -115,16 +138,19 @@ def load_clinical_interactions(
         if rel_type == "INTERACTS_WITH" and (src, tgt) in holdout:
             continue
 
-        citation = raw.get("citation", "").strip() or "curated_clinical"
+        source_name = (raw.get("source") or "").strip() or "curated_clinical"
+        citation = raw.get("citation", "").strip() or source_name
         ev_level = raw.get("evidence_level", "CLINICAL_PK").strip()
-        ev_id = make_evidence_id("curated_clinical", citation, f"{src}->{rel_type}->{tgt}")
+        ev_id = (raw.get("evidence_id") or "").strip() or make_evidence_id(
+            source_name, citation, f"{src}->{rel_type}->{tgt}"
+        )
 
         payload = {
             "source_entity_id": src,
             "target_entity_id": tgt,
             "severity_hint": raw.get("severity_hint", "").strip() or None,
             "mechanism_summary": raw.get("mechanism_summary", "").strip() or None,
-            "source": "curated_clinical",
+            "source": source_name,
             "evidence_id": ev_id,
             "evidence_level": ev_level,
             "retrieved_at": now,
@@ -132,7 +158,7 @@ def load_clinical_interactions(
         evidences.append(
             {
                 "evidence_id": ev_id,
-                "source": "curated_clinical",
+                "source": source_name,
                 "evidence_level": ev_level,
                 "citation": citation,
                 "retrieved_at": now,

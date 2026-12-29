@@ -21,6 +21,7 @@ from herbrx.graph.loaders.clinical import (
     HOLDOUT_DEFAULT,
     sample_holdout_edges,
 )
+from herbrx.ingest.cli import ingest_app
 from herbrx.llm.client import LLMClient
 from herbrx.normalize.linker import EntityLinker
 from herbrx.normalize.synonyms import build_entity_catalog
@@ -37,6 +38,7 @@ app = typer.Typer(
 )
 graph_app = typer.Typer(help="Neo4j knowledge graph initialization, build, holdout, and stats.")
 app.add_typer(graph_app, name="graph")
+app.add_typer(ingest_app, name="ingest")
 
 
 @app.command()

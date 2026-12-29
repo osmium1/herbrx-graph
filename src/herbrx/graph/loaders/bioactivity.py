@@ -8,7 +8,13 @@ from typing import Any
 
 from neo4j import Driver
 
-from herbrx.graph.loaders.common import batched, make_evidence_id, merge_evidences, utc_now_iso
+from herbrx.graph.loaders.common import (
+    batched,
+    make_evidence_id,
+    merge_evidences,
+    skip_missing_source,
+    utc_now_iso,
+)
 from herbrx.graph.loaders.composition import (
     KEY_CONSTITUENTS_DEFAULT,
     inchikey_from_smiles,
@@ -85,7 +91,7 @@ def parse_bindingdb_tsv(
     scope_uniprot_ids: set[str] | None = None,
 ) -> list[dict[str, Any]]:
     """Parse BindingDB TSV for human scope targets, normalizing Ki/IC50 to µM."""
-    if not tsv_path.exists():
+    if skip_missing_source(tsv_path, "bindingdb"):
         return []
 
     raw_records: list[dict[str, Any]] = []

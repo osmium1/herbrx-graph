@@ -1,8 +1,8 @@
 # Knowledge Graph Statistics
 
-- **Total nodes**: 319
-- **Total edges**: 66
-- **Orphan nodes**: 245
+- **Total nodes**: 429
+- **Total edges**: 150
+- **Orphan nodes**: 297
 - **Edges missing `evidence_id`**: 0
 
 ## Node Counts by Label
@@ -12,9 +12,9 @@
 | `Botanical` | 49 |
 | `Drug` | 161 |
 | `DrugClass` | 8 |
-| `Evidence` | 67 |
+| `Evidence` | 151 |
 | `Food` | 9 |
-| `Phytochemical` | 7 |
+| `Phytochemical` | 33 |
 | `Protein` | 9 |
 | `Supplement` | 9 |
 
@@ -22,19 +22,20 @@
 
 | Relationship | Count |
 | --- | ---: |
-| `ACTIVATES` | 1 |
+| `ACTIVATES` | 3 |
 | `BELONGS_TO` | 49 |
-| `CONTAINS` | 7 |
-| `INHIBITS` | 6 |
+| `CONTAINS` | 33 |
+| `INHIBITS` | 48 |
 | `INTERACTS_WITH` | 2 |
+| `SUBSTRATE_OF` | 14 |
 | `UPREGULATES` | 1 |
 
 ## Edge `evidence_level` Distribution
 
 | `evidence_level` | % of Edges |
 | --- | ---: |
-| `CURATED_AUTHORITATIVE` | 74.24% |
-| `IN_VITRO` | 13.64% |
-| `CLINICAL_PK` | 6.06% |
-| `CURATED_SEED` | 4.55% |
-| `TIME_DEPENDENT_INHIBITION` | 1.52% |
+| `CURATED_AUTHORITATIVE` | 42.00% |
+| `IN_VITRO` | 35.33% |
+| `CLINICAL_PK` | 2.67% |
+| `CURATED_SEED` | 19.33% |
+| `TIME_DEPENDENT_INHIBITION` | 0.67% |

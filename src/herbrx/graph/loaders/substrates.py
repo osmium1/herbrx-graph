@@ -8,14 +8,20 @@ from typing import Any
 
 from neo4j import Driver
 
-from herbrx.graph.loaders.common import batched, make_evidence_id, merge_evidences, utc_now_iso
+from herbrx.graph.loaders.common import (
+    batched,
+    make_evidence_id,
+    merge_evidences,
+    skip_missing_source,
+    utc_now_iso,
+)
 
 FDA_SUBSTRATES_DEFAULT = Path("data/raw/fda_tables/fda_substrates.csv")
 
 
 def parse_fda_substrates_csv(csv_path: Path = FDA_SUBSTRATES_DEFAULT) -> list[dict[str, Any]]:
     """Parse FDA substrate CSV (drug_name, protein_symbol, role, fm, citation)."""
-    if not csv_path.exists():
+    if skip_missing_source(csv_path, "fda_ddi_table", optional=False):
         return []
     rows: list[dict[str, Any]] = []
     with csv_path.open("r", encoding="utf-8") as handle:

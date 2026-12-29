@@ -1,0 +1,20 @@
+{
+  "compound_count": 32,
+  "date": "2026-12-29T20:40:53Z",
+  "license_note": "ChEMBL data are CC BY-SA 3.0 (EMBL-EBI).",
+  "row_count": 81,
+  "sha256": "71f1795d9d284803aa23711b5cec56fa675d0065e2e1046223b6a317d1045050",
+  "source": "chembl",
+  "targets": [
+    "O75469",
+    "P05177",
+    "P08183",
+    "P08684",
+    "P10635",
+    "P11712",
+    "P33261",
+    "P35869",
+    "Q9Y6L6"
+  ],
+  "url": "https://www.ebi.ac.uk/chembl/api/data"
+}

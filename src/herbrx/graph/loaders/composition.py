@@ -18,6 +18,7 @@ from herbrx.graph.loaders.common import (
     make_evidence_id,
     merge_evidences,
     read_curated_csv,
+    skip_missing_source,
     utc_now_iso,
 )
 
@@ -114,7 +115,7 @@ def parse_curated_key_constituents(
 
 
 def _parse_botanical_csv(csv_path: Path, source_name: str) -> list[dict[str, Any]]:
-    if not csv_path.exists():
+    if skip_missing_source(csv_path, source_name):
         return []
     out: list[dict[str, Any]] = []
     with csv_path.open("r", encoding="utf-8") as handle:

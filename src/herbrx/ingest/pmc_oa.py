@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import logging
+import re
 import time
 import xml.etree.ElementTree as ET
+from collections.abc import Collection
 from pathlib import Path
 
 import httpx
@@ -20,11 +23,19 @@ from herbrx.ingest.documents import (
 NCBI_EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 PMC_LICENSE_NOTE = "PMC Open Access subset (commercial-use-compatible CC-BY / CC0 only)."
 
+#: article-id types that carry the PMC accession.
+_PMC_ID_TYPES = frozenset({"pmcid", "pmc", "pmcaid"})
+
+
+#: Matches only genuine NonCommercial markers. A bare ``nc`` substring would also hit
+#: ordinary words such as "accordance", silently rejecting CC-BY articles.
+_NONCOMMERCIAL_RE = re.compile(r"non[\s-]?commercial|\bby[-\s]nc\b|licenses/by-nc")
+
 
 def is_commercial_compatible_license(license_text: str) -> bool:
     """Return True if license permits commercial/redistribution (CC BY or CC0, not NC)."""
     low = license_text.lower()
-    if "noncommercial" in low or "nc" in low or "by-nc" in low:
+    if _NONCOMMERCIAL_RE.search(low):
         return False
     return any(
         tok in low
@@ -51,8 +62,10 @@ def parse_pmc_jats_xml(
         for aid in article.findall(".//article-meta/article-id"):
             id_type = aid.attrib.get("pub-id-type", "")
             val = (aid.text or "").strip()
-            if id_type == "pmc" and val:
-                pmcid = val if val.startswith("PMC") else f"PMC{val}"
+            # PMC serves the accession as pub-id-type="pmcid" (already "PMC..."-prefixed);
+            # older/other records use "pmc" or "pmcaid" with a bare number.
+            if id_type in _PMC_ID_TYPES and val and not pmcid:
+                pmcid = val if val.upper().startswith("PMC") else f"PMC{val}"
             elif id_type == "pmid" and val:
                 pmid = val
 
@@ -112,6 +125,9 @@ def parse_pmc_jats_xml(
             )
         )
     return docs
+
+
+logger = logging.getLogger(__name__)
 
 
 class PMCOAIngestor:
@@ -185,8 +201,15 @@ class PMCOAIngestor:
         botanicals: list[dict[str, str]],
         max_per_botanical: int = 3,
         limit_botanicals: int | None = None,
+        exclude_pmids: Collection[int | str] = (),
+        overfetch: int = 5,
     ) -> list[RawDocument]:
-        """Search and fetch PMC OA articles for each botanical x interaction terms."""
+        """Search and fetch PMC OA articles for each botanical x interaction terms.
+
+        Papers whose PMID is in ``exclude_pmids`` are dropped; ``overfetch`` extra hits are
+        requested so that exclusions and license filtering still leave ``max_per_botanical``.
+        """
+        excluded = {str(p) for p in exclude_pmids}
         docs_by_id: dict[str, RawDocument] = {}
         items = botanicals[:limit_botanicals] if limit_botanicals is not None else botanicals
         for item in items:
@@ -197,14 +220,16 @@ class PMCOAIngestor:
                 'OR "cytochrome P450"[Title/Abstract]) AND "open access"[filter]'
             )
             try:
-                pmc_ids = self._search_pmc(term, retmax=max_per_botanical)
+                pmc_ids = self._search_pmc(term, retmax=max_per_botanical + overfetch)
                 if not pmc_ids:
                     continue
                 xml_text = self._fetch_jats(pmc_ids)
                 parsed = parse_pmc_jats_xml(xml_text, entity_ids_hint=[item["entity_id"]])
-                for doc in parsed:
+                kept = [d for d in parsed if not (d.pmid and d.pmid in excluded)]
+                for doc in kept[:max_per_botanical]:
                     docs_by_id[doc.doc_id] = doc
-            except Exception:
+            except Exception as exc:
+                logger.warning("PMC OA fetch failed for %s: %s", name, exc)
                 continue
 
         docs = list(docs_by_id.values())

@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 
 from herbrx.common.settings import get_settings
 from herbrx.graph.loaders.bioactivity import load_bioactivity
+from herbrx.graph.loaders.chembl import load_chembl
 from herbrx.graph.loaders.clinical import (
     HOLDOUT_DEFAULT,
     load_clinical_interactions,
@@ -176,6 +177,7 @@ class GraphClient:
         summary["substrates"] = load_substrates(self.driver)
         summary["bioactivity"] = load_bioactivity(self.driver)
         summary["composition"] = load_composition(self.driver, allow_pubchem=allow_pubchem)
+        summary["chembl"] = load_chembl(self.driver)
         summary["nuclear_receptors"] = load_nuclear_receptors(self.driver)
         holdout_keys = load_holdout_keys(holdout_file) if use_holdout else set()
         summary["clinical"] = load_clinical_interactions(self.driver, holdout_keys=holdout_keys)

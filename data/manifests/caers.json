@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-29T20:52:33Z",
+  "document_count": 237,
+  "license_note": "openFDA CAERS (US Government public domain; with openFDA disclaimer).",
+  "sha256": "a487bb68c368ac6f7350e6b04248f9c157a3a15a6d616cc38836aadeba12b209",
+  "source": "caers",
+  "url": "https://api.fda.gov/food/event.json"
+}

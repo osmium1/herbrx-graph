@@ -86,3 +86,87 @@ Not checked either: whether an LLM key is configured (no `.env` exists in the re
 1. Complete downloads 2 to 5 in `docs/MANUAL_STEPS.md`, then `herbrx graph build` and `herbrx graph stats`.
 2. Produce the corpus under `data/raw/corpus/` (document how in `MANUAL_STEPS.md`), then `herbrx build-index`.
 3. Re-run this preflight, including the five `herbrx ask` inputs.
+
+---
+
+# Re-run after `data-completion` (2026-12-30)
+
+Commands: `herbrx graph init` / `graph build` / `graph stats`, `herbrx ingest corpus`,
+`herbrx build-index`. Counts read directly from Neo4j and Qdrant.
+
+## 1. Neo4j
+
+| Nodes | before | after |
+| --- | --- | --- |
+| Botanical | 49 | 49 |
+| Drug | 161 | 161 |
+| DrugClass | 8 | 8 |
+| Food | 9 | 9 |
+| Supplement | 9 | 9 |
+| Protein | 9 | 9 |
+| Phytochemical | 7 | 33 |
+| Evidence | 67 | 151 |
+| **total** | **319** | **429** |
+
+| Edges | before | after | source of the gain |
+| --- | --- | --- | --- |
+| BELONGS_TO | 49 | 49 | — |
+| CONTAINS | 7 | 33 | `ingest constituents` (PubChem + PubMed-confirmed) |
+| INHIBITS | 6 | 48 | `ingest chembl` (+42) |
+| ACTIVATES | 1 | 3 | `ingest chembl` (+2, EC50/AC50 on NR1I2/AHR) |
+| UPREGULATES | 1 | 1 | — |
+| SUBSTRATE_OF | 0 | 14 | `ingest fda-tables` |
+| INTERACTS_WITH | 2 | 2 | unchanged — see §4 |
+| **total** | **66** | **150** | |
+
+Edges carrying both `source` and `evidence_id`: **150 / 150 (100%)**.
+
+## 2. Qdrant `herbrx_chunks`
+
+| source | documents | chunks |
+| --- | --- | --- |
+| pmc_oa | 315 | 12,798 |
+| dailymed | 128 | 367 |
+| nccih | 27 | 352 |
+| caers | 237 | 238 |
+| **total** | **707** | **13,755** |
+
+2,970 parent sections; children are the indexed vectors. Chunks were 0 before.
+No document carries a PMID from `eval/gold/gold_cited_pmids.txt` (checked across all four files;
+47 PMIDs excluded at fetch time).
+
+## 3. Two PMC bugs found and fixed
+
+The first corpus run returned **0** PMC documents. Two independent bugs in
+`src/herbrx/ingest/pmc_oa.py`, each enough to drop every article:
+
+1. PMC serves the accession as `pub-id-type="pmcid"` (value already `PMC…`); the parser accepted
+   only `"pmc"`, so `if not pmcid: continue` discarded all articles.
+2. The NonCommercial test was `"nc" in license_text`, which matches ordinary words — it rejected a
+   genuine CC-BY Frontiers paper on the word **"accordance"**.
+
+Both are covered by regression tests in `tests/unit/test_corpus_orchestration.py`.
+
+## 4. INTERACTS_WITH is still 2 — no LLM key
+
+`herbrx ingest interactions` fetches and selects passages without a model
+(**155 documents -> 208 candidate passages**), but the extraction and critic steps need one. No
+`.env` exists and no `OPENAI_API_KEY` is set, so the command exits with code 2 and writes nothing.
+`data/curated/clinical_interactions_extracted.csv` was therefore **not** produced and
+**0** triples were accepted, against the target of 30. This is the sole reason the count is below
+20; the pipeline, its prompts and the loader merge are implemented and unit-tested.
+
+## 5. `herbrx ask` — not run
+
+Per the stop rule, work stopped before the five inputs because no LLM key is configured.
+
+## 6. Remaining data limitations
+
+- The FDA page lists *example* substrates only, so 14 SUBSTRATE_OF edges cover a fraction of the
+  161 drugs; simvastatin, for one, has none.
+- The 2 curated INTERACTS_WITH rows (SJW-warfarin, green tea-rosuvastatin) predate the gold set but
+  coincide with two gold pairs. They are curated inputs, not copied labels; the holdout filter in
+  the clinical loader exists for exactly this.
+- Constituent citations are confirmed by a mechanical sentence-level text match (plant + compound +
+  containment phrase in one abstract sentence), not a semantic review.
+- IMPPAT, Dr. Duke's and BindingDB remain absent; each is now skipped with a log line.

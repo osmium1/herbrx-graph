@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import logging
 from collections.abc import Iterator, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
@@ -11,8 +12,21 @@ from typing import Any, TypeVar
 
 from neo4j import Driver
 
+logger = logging.getLogger(__name__)
+
 BATCH_SIZE = 1000
 T = TypeVar("T")
+
+
+def skip_missing_source(path: Path, source: str, *, optional: bool = True) -> bool:
+    """Log a clear line and return True when a source file is absent (loader should skip)."""
+    if path.exists():
+        return False
+    kind = "optional" if optional else "required"
+    logger.warning(
+        "%s source '%s' not found at %s; skipping (see docs/MANUAL_STEPS.md)", kind, source, path
+    )
+    return True
 
 
 def utc_now_iso() -> str:

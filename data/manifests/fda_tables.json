@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-29T20:28:21Z",
+  "license_note": "US Government work (FDA); public domain.",
+  "page_content_current_as_of": "06/05/2023",
+  "row_count": 14,
+  "sha256": "30aedcab076b7d9e284a87ab35ed7464df43c4874ad6d69c074f5970a3e3bf30",
+  "source": "fda_ddi_table",
+  "tables": [
+    "2-1",
+    "3-1"
+  ],
+  "url": "https://www.fda.gov/drugs/drug-interactions-labeling/drug-development-and-drug-interactions-table-substrates-inhibitors-and-inducers"
+}

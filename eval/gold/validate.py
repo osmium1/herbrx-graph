@@ -11,7 +11,7 @@ from typing import Annotated, Any
 import typer
 import yaml
 
-from eval.gold.schema import GoldCase, GoldCategory, LabelStatus, SplitType
+from eval.gold.schema import GoldBin, GoldCase, GoldCategory, LabelStatus, SplitType
 
 app = typer.Typer(help="Validate and freeze the HerbRx gold evaluation set.")
 
@@ -28,11 +28,16 @@ def assign_split(case_id: str, seed: str = "herbrx-gold-v1") -> SplitType:
     return SplitType.DEV if bucket == 0 else SplitType.TEST
 
 
+def split_for(case: GoldCase, seed: str = "herbrx-gold-v1") -> SplitType:
+    """Split of a case; noisy variants follow their parent so they never straddle dev/test."""
+    return assign_split(case.inherits_from or case.case_id, seed=seed)
+
+
 def compute_test_split_hash(cases: list[GoldCase], seed: str) -> str:
     """Compute canonical SHA-256 hash of all test-split cases."""
     test_records = []
     for case in sorted(cases, key=lambda c: c.case_id):
-        split = case.split or assign_split(case.case_id, seed=seed)
+        split = case.split or split_for(case, seed=seed)
         if split == SplitType.TEST:
             normalized = case.model_copy(update={"split": split})
             test_records.append(normalized.model_dump(mode="json"))
@@ -120,7 +125,8 @@ def validate_gold(
             errors.append(f"Line {lineno}: duplicate case_id '{case.case_id}'")
         seen_ids.add(case.case_id)
 
-        if case.label_status != LabelStatus.UNLABELED and len(case.citations) < 1:
+        needs_citation = case.expected.gold_bin != GoldBin.NONE_DOCUMENTED
+        if case.label_status != LabelStatus.UNLABELED and needs_citation and not case.citations:
             errors.append(
                 f"Case '{case.case_id}': labeled case ({case.label_status.value}) "
                 "must have at least 1 citation"
@@ -134,7 +140,7 @@ def validate_gold(
                         "is outside scope.yaml"
                     )
 
-        expected_split = assign_split(case.case_id, seed=seed)
+        expected_split = split_for(case, seed=seed)
         if case.split is not None and case.split != expected_split:
             errors.append(
                 f"Case '{case.case_id}': split '{case.split.value}' does not match "

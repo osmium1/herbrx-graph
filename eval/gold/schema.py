@@ -54,6 +54,15 @@ class LabelStatus(StrEnum):
     UNLABELED = "unlabeled"
     LABELED_A = "labeled_a"
     ADJUDICATED = "adjudicated"
+    LLM_LABELED = "llm_labeled"
+
+
+class GoldBin(StrEnum):
+    """Three-bin gold label; engine tiers collapse onto these."""
+
+    SEVERE = "SEVERE"
+    MODERATE = "MODERATE"
+    NONE_DOCUMENTED = "NONE_DOCUMENTED"
 
 
 class SplitType(StrEnum):
@@ -79,6 +88,7 @@ class ExpectedOutcome(BaseModel):
 
     interaction_exists: bool | None = None
     severity_tier: SeverityTier | None = None
+    gold_bin: GoldBin | None = None
     mechanism_proteins: list[str] = Field(default_factory=list)
     nti_drug: bool | None = None
 
@@ -91,6 +101,9 @@ class GoldCitation(BaseModel):
     source: str = Field(..., min_length=1)
     id_or_url: str = Field(..., min_length=1)
     retrieved_date: date
+    url: str | None = None
+    pmid: int | None = None
+    title: str | None = None
 
 
 class LabelerAnnotation(BaseModel):
@@ -120,3 +133,9 @@ class GoldCase(BaseModel):
     labeler_b: LabelerAnnotation | None = None
     notes: str = ""
     split: SplitType | None = None
+    source_rating_text: str | None = None
+    evidence_type: str | None = None
+    preclinical_only: bool | None = None
+    label_basis: str | None = None
+    confidence: str | None = None
+    inherits_from: str | None = None

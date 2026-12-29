@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Annotated
 
 import typer
+import yaml
 
+from herbrx.graph.loaders.composition import parse_curated_key_constituents
 from herbrx.ingest import constituents
+from herbrx.ingest.chembl import CHEMBL_ACTIVITIES_CSV, Compound, ingest_chembl
 from herbrx.ingest.fda_tables import FDA_SUBSTRATES_CSV, FDAFetchError, ingest_fda_tables
 
 ingest_app = typer.Typer(help="Download and parse external sources into data/raw and data/curated.")
@@ -42,3 +46,16 @@ def constituents_cmd() -> None:
         f"{len(added) - with_pmid} blank)."
     )
     typer.echo(f"Skipped {len(skipped)} candidates; see docs/reports/curation_todo.md")
+
+
+@ingest_app.command("chembl")
+def chembl_cmd() -> None:
+    """Fetch ChEMBL activities for curated constituents against the scope proteins."""
+    curated = parse_curated_key_constituents()
+    compounds = {Compound(c["inchikey"], c["phytochemical_name"]) for c in curated}
+    scope = yaml.safe_load(Path("configs/scope.yaml").read_text(encoding="utf-8"))
+    uniprots = {str(p["uniprot_id"]) for p in scope["proteins"]}
+    rows = ingest_chembl(compounds, uniprots)
+    typer.echo(
+        f"{len(compounds)} compounds -> {len(rows)} activity rows -> {CHEMBL_ACTIVITIES_CSV}"
+    )

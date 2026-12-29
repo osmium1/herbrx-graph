@@ -1,11 +1,14 @@
 # Vector Index Statistics
 
-- **Total documents**: 0
-- **Total parent sections**: 0
-- **Total child chunks**: 0
+- **Total documents**: 707
+- **Total parent sections**: 2970
+- **Total child chunks**: 13755
 
 ## Counts by Source
 
 | Source | Documents | Chunks |
 | --- | ---: | ---: |
-| *(none)* | 0 | 0 |
+| `caers` | 237 | 238 |
+| `dailymed` | 128 | 367 |
+| `nccih` | 27 | 352 |
+| `pmc_oa` | 315 | 12798 |

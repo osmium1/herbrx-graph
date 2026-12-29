@@ -37,3 +37,27 @@ This file documents any external datasets or verification steps that cannot be a
 - **Expected file**: `data/raw/bindingdb/BindingDB_All.tsv` (or a filtered subset TSV)
 - **Notes**: Parsed for human targets matching `configs/scope.yaml` proteins (`Ki`/`IC50` in nM -> µM, dropping `>` relations and missing units).
 - **If missing**: logged and skipped. ChEMBL (fetched automatically, see below) is the primary bioactivity source.
+
+## 6. Automatic ingestion commands (no manual step)
+
+These fetch from public sources with an honest user agent (`herbrx-research-bot/0.1`), robots.txt
+checks, rate limiting and an on-disk cache under `data/raw/`. Only manifests under
+`data/manifests/` are committed.
+
+- `uv run herbrx ingest fda-tables` — FDA substrate tables (see section 2).
+- `uv run herbrx ingest constituents` — expands `data/curated/key_constituents.csv` via PubChem;
+  a citation is written only when a PubMed abstract sentence confirms it. Blank citations are
+  listed in `docs/reports/curation_todo.md`.
+- `uv run herbrx ingest chembl` — Ki/IC50/EC50/AC50 for curated constituents against scope proteins.
+  Values are copied from ChEMBL only; nothing is estimated.
+- `uv run herbrx ingest corpus` — **automatic.** Writes `data/raw/corpus/*.jsonl` from NCCIH pages,
+  DailyMed "Drug Interactions"/"Contraindications" sections, PMC Open Access papers (about 15 per
+  botanical/food) and CAERS (optional; skipped on failure). Every PMID listed in
+  `eval/gold/gold_cited_pmids.txt` is excluded from PMC results (exclusion list only).
+  Then run `uv run herbrx build-index`.
+- `uv run herbrx ingest interactions` — **needs an LLM key** (`OPENAI_API_KEY` etc. in `.env`).
+  Extracts candidate triples from the corpus with a verbatim quote, then runs deterministic gates
+  and a critic. Accepted rows go to `data/curated/clinical_interactions_extracted.csv`
+  (`evidence_level=LABEL`) and are merged by `herbrx graph build`. Severity is never extracted;
+  it is graded by `src/herbrx/grading/`. Without a key the command exits with code 2;
+  `--dry-run` reports the passage count without calling an LLM.

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import time
 import xml.etree.ElementTree as ET
 from collections.abc import Collection
@@ -22,11 +23,19 @@ from herbrx.ingest.documents import (
 NCBI_EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 PMC_LICENSE_NOTE = "PMC Open Access subset (commercial-use-compatible CC-BY / CC0 only)."
 
+#: article-id types that carry the PMC accession.
+_PMC_ID_TYPES = frozenset({"pmcid", "pmc", "pmcaid"})
+
+
+#: Matches only genuine NonCommercial markers. A bare ``nc`` substring would also hit
+#: ordinary words such as "accordance", silently rejecting CC-BY articles.
+_NONCOMMERCIAL_RE = re.compile(r"non[\s-]?commercial|\bby[-\s]nc\b|licenses/by-nc")
+
 
 def is_commercial_compatible_license(license_text: str) -> bool:
     """Return True if license permits commercial/redistribution (CC BY or CC0, not NC)."""
     low = license_text.lower()
-    if "noncommercial" in low or "nc" in low or "by-nc" in low:
+    if _NONCOMMERCIAL_RE.search(low):
         return False
     return any(
         tok in low
@@ -53,8 +62,10 @@ def parse_pmc_jats_xml(
         for aid in article.findall(".//article-meta/article-id"):
             id_type = aid.attrib.get("pub-id-type", "")
             val = (aid.text or "").strip()
-            if id_type == "pmc" and val:
-                pmcid = val if val.startswith("PMC") else f"PMC{val}"
+            # PMC serves the accession as pub-id-type="pmcid" (already "PMC..."-prefixed);
+            # older/other records use "pmc" or "pmcaid" with a bare number.
+            if id_type in _PMC_ID_TYPES and val and not pmcid:
+                pmcid = val if val.upper().startswith("PMC") else f"PMC{val}"
             elif id_type == "pmid" and val:
                 pmid = val
 

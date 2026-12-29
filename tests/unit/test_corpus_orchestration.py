@@ -99,3 +99,44 @@ def test_exclusion_file_and_entity_lists(tmp_path: Path) -> None:
 def test_leak_check_ignores_documents_without_pmid() -> None:
     doc = RawDocument(doc_id="d", source="nccih", evidence_level_hint="x")
     assert leaked_pmids([doc], {1}) == []
+
+
+def test_license_filter_accepts_cc_by_and_rejects_only_real_noncommercial() -> None:
+    from herbrx.ingest.pmc_oa import is_commercial_compatible_license as ok
+
+    # Regression: a bare "nc" substring test also matched ordinary words such as "accordance",
+    # which rejected every CC-BY article whose license text contains them.
+    assert ok(
+        "https://creativecommons.org/licenses/by/4.0/ This is an open-access article distributed "
+        "under the Creative Commons Attribution License (CC BY), in accordance with accepted "
+        "academic practice."
+    )
+    assert ok("https://creativecommons.org/publicdomain/zero/1.0/ CC0 public domain dedication")
+    for bad in (
+        "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "Creative Commons Attribution-NonCommercial 4.0",
+        "Attribution-Non-Commercial licence",
+        "CC BY-NC 4.0",
+    ):
+        assert not ok(bad), bad
+
+
+def test_parser_reads_the_pmcid_article_id_type() -> None:
+    from herbrx.ingest.pmc_oa import parse_pmc_jats_xml
+
+    # Regression: PMC serves pub-id-type="pmcid" with an already-prefixed value; the parser
+    # only accepted "pmc" and silently dropped every article.
+    def article(id_type: str, value: str) -> str:
+        return (
+            "<article xmlns:xlink='http://www.w3.org/1999/xlink'><front><article-meta>"
+            f"<article-id pub-id-type='{id_type}'>{value}</article-id>"
+            "<article-id pub-id-type='pmid'>77</article-id>"
+            "<abstract><p>Abstract.</p></abstract><permissions><license "
+            "xlink:href='https://creativecommons.org/licenses/by/4.0/'>CC BY</license>"
+            "</permissions></article-meta></front></article>"
+        )
+
+    for id_type, value in (("pmcid", "PMC123"), ("pmc", "123"), ("pmcaid", "123")):
+        docs = parse_pmc_jats_xml(f"<pmc-articleset>{article(id_type, value)}</pmc-articleset>")
+        assert [d.doc_id for d in docs] == ["pmc:PMC123"], id_type
+        assert docs[0].pmid == "77"

@@ -303,8 +303,8 @@ def fetch_fda_html(
             raise FDAFetchError(f"robots.txt unreachable: {exc}") from exc
         if not parser.can_fetch(USER_AGENT, FDA_PAGE_URL):
             raise FDAFetchError("robots.txt disallows the FDA page")
-        delay = parser.crawl_delay(USER_AGENT)
-        time.sleep(min(delay or 0, 30))
+        delay = float(parser.crawl_delay(USER_AGENT) or 0)
+        time.sleep(min(delay, 30.0))
         try:
             page = http.get(FDA_PAGE_URL)
         except httpx.HTTPError as exc:

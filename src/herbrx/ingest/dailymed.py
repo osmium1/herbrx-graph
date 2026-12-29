@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -80,9 +81,12 @@ class DailyMedIngestor:
         output_path: Path = Path("data/raw/corpus/dailymed.jsonl"),
         manifest_path: Path = Path("data/manifests/dailymed.json"),
         http_client: httpx.Client | None = None,
+        min_interval_seconds: float = 0.3,
     ) -> None:
         self.output_path = output_path
         self.manifest_path = manifest_path
+        self.min_interval_seconds = min_interval_seconds
+        self._last_request_ts = 0.0
         self._owns_client = http_client is None
         self._client = http_client or httpx.Client(timeout=20.0)
 
@@ -96,6 +100,12 @@ class DailyMedIngestor:
     def __exit__(self, *_: object) -> None:
         self.close()
 
+    def _throttle(self) -> None:
+        elapsed = time.monotonic() - self._last_request_ts
+        if elapsed < self.min_interval_seconds:
+            time.sleep(self.min_interval_seconds - elapsed)
+        self._last_request_ts = time.monotonic()
+
     @retry(
         retry=retry_if_exception_type((httpx.HTTPError, httpx.TimeoutException)),
         stop=stop_after_attempt(3),
@@ -103,6 +113,7 @@ class DailyMedIngestor:
         reraise=True,
     )
     def _find_set_id(self, drug_name: str) -> str | None:
+        self._throttle()
         resp = self._client.get(
             f"{DAILYMED_BASE_URL}/spls.json",
             params={"drug_name": drug_name, "pagesize": 1},
@@ -120,6 +131,7 @@ class DailyMedIngestor:
         reraise=True,
     )
     def _fetch_spl_xml(self, set_id: str) -> str:
+        self._throttle()
         resp = self._client.get(f"{DAILYMED_BASE_URL}/spls/{set_id}.xml")
         resp.raise_for_status()
         return resp.text

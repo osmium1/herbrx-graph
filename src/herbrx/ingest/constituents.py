@@ -384,13 +384,6 @@ def update_todo(path: Path, section: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-def load_excluded_pmids(path: Path = Path("eval/gold/gold_cited_pmids.txt")) -> set[int]:
-    """PMIDs listed in the exclusion file (used only as an exclusion list)."""
-    if not path.exists():
-        return set()
-    return {int(x) for x in path.read_text(encoding="utf-8").split() if x.strip()}
-
-
 def expand_key_constituents(
     *,
     csv_path: Path = KEY_CONSTITUENTS,

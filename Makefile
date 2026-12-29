@@ -1,4 +1,4 @@
-.PHONY: help install up down lint format typecheck test doctor ingest build-graph build-index eval gold-validate gold-finalise demo all
+.PHONY: help install up down lint format typecheck test doctor ingest build-graph build-index eval gold-validate gold-finalise demo demo-live all
 
 help:
 	@echo "Available targets:"
@@ -16,7 +16,8 @@ help:
 	@echo "  eval           Run evaluation suite (not implemented yet)"
 	@echo "  gold-validate  Validate eval/gold/gold.jsonl"
 	@echo "  gold-finalise  Rebuild gold.jsonl from input_A + output_B (offline), validate, report"
-	@echo "  demo         Launch demo UI (not implemented yet)"
+	@echo "  demo           Launch demo UI (not implemented yet)"
+	@echo "  demo-live      Run live LLM pipeline query (manual)"
 	@echo "  all          Run full pipeline (not implemented yet)"
 
 install:
@@ -68,6 +69,9 @@ gold-finalise:
 
 demo:
 	@echo "not implemented yet"
+
+demo-live:
+	uv run herbrx ask "I take warfarin and St John's wort"
 
 all:
 	@echo "not implemented yet"

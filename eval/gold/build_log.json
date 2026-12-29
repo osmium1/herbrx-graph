@@ -1,0 +1,602 @@
+[
+ {
+  "case_id": "gold-a-001",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "HIGH_RISK",
+  "agent": "St. John's wort",
+  "drug": "warfarin"
+ },
+ {
+  "case_id": "gold-a-002",
+  "outcome": "gold",
+  "reason": "SEVERE",
+  "category": "HIGH_RISK",
+  "agent": "St. John's wort",
+  "drug": "tacrolimus"
+ },
+ {
+  "case_id": "gold-a-003",
+  "outcome": "gold",
+  "reason": "SEVERE",
+  "category": "HIGH_RISK",
+  "agent": "St. John's wort",
+  "drug": "cyclosporine"
+ },
+ {
+  "case_id": "gold-a-004",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "HIGH_RISK",
+  "agent": "St. John's wort",
+  "drug": "digoxin"
+ },
+ {
+  "case_id": "gold-a-005",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "HIGH_RISK",
+  "agent": "St. John's wort",
+  "drug": "ethinyl estradiol"
+ },
+ {
+  "case_id": "gold-a-006",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "HIGH_RISK",
+  "agent": "St. John's wort",
+  "drug": "imatinib"
+ },
+ {
+  "case_id": "gold-a-007",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "HIGH_RISK",
+  "agent": "St. John's wort",
+  "drug": "sertraline"
+ },
+ {
+  "case_id": "gold-a-008",
+  "outcome": "gold",
+  "reason": "SEVERE",
+  "category": "HIGH_RISK",
+  "agent": "grapefruit",
+  "drug": "simvastatin"
+ },
+ {
+  "case_id": "gold-a-009",
+  "outcome": "gold",
+  "reason": "SEVERE",
+  "category": "HIGH_RISK",
+  "agent": "grapefruit",
+  "drug": "atorvastatin"
+ },
+ {
+  "case_id": "gold-a-010",
+  "outcome": "gold",
+  "reason": "SEVERE",
+  "category": "HIGH_RISK",
+  "agent": "grapefruit",
+  "drug": "tacrolimus"
+ },
+ {
+  "case_id": "gold-a-011",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "HIGH_RISK",
+  "agent": "grapefruit",
+  "drug": "cyclosporine"
+ },
+ {
+  "case_id": "gold-a-012",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "HIGH_RISK",
+  "agent": "grapefruit",
+  "drug": "amiodarone"
+ },
+ {
+  "case_id": "gold-a-013",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "HIGH_RISK",
+  "agent": "grapefruit",
+  "drug": "midazolam"
+ },
+ {
+  "case_id": "gold-a-014",
+  "outcome": "gold",
+  "reason": "SEVERE",
+  "category": "HIGH_RISK",
+  "agent": "grapefruit",
+  "drug": "felodipine"
+ },
+ {
+  "case_id": "gold-a-015",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "HIGH_RISK",
+  "agent": "ginkgo",
+  "drug": "warfarin"
+ },
+ {
+  "case_id": "gold-a-016",
+  "outcome": "dropped",
+  "reason": "UNCLEAR in B: Single-dose PK study found no significant change; MSK warns on other protease inhibitors only; Liverpool page is JavaScript-rendered and unreadable here.",
+  "category": "HIGH_RISK",
+  "agent": "garlic",
+  "drug": "ritonavir"
+ },
+ {
+  "case_id": "gold-a-017",
+  "outcome": "dropped",
+  "reason": "UNCLEAR in B: MSK says Do Not Take with warfarin; a PubMed review states evidence for a garlic-warfarin interaction is lacking. Conflicting severity.",
+  "category": "HIGH_RISK",
+  "agent": "garlic",
+  "drug": "warfarin"
+ },
+ {
+  "case_id": "gold-a-018",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "HIGH_RISK",
+  "agent": "vitamin K",
+  "drug": "warfarin"
+ },
+ {
+  "case_id": "gold-a-019",
+  "outcome": "dropped",
+  "reason": "UNCLEAR in B: No fluoxetine-specific human evidence in PubMed abstracts; MSK 5-HTP page could not be opened. Biologically plausible serotonergic overlap is not a source statement.",
+  "category": "HIGH_RISK",
+  "agent": "5-hydroxytryptophan",
+  "drug": "fluoxetine"
+ },
+ {
+  "case_id": "gold-a-020",
+  "outcome": "dropped",
+  "reason": "UNCLEAR in B: Only a mania case report with an unnamed MAOI; phenelzine not named in abstract. MSK 5-HTP page could not be opened.",
+  "category": "HIGH_RISK",
+  "agent": "5-hydroxytryptophan",
+  "drug": "phenelzine"
+ },
+ {
+  "case_id": "gold-a-021",
+  "outcome": "gold",
+  "reason": "SEVERE",
+  "category": "HIGH_RISK",
+  "agent": "S-adenosylmethionine",
+  "drug": "sertraline"
+ },
+ {
+  "case_id": "gold-a-022",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "HIGH_RISK",
+  "agent": "calcium",
+  "drug": "levothyroxine"
+ },
+ {
+  "case_id": "gold-a-023",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "HIGH_RISK",
+  "agent": "calcium",
+  "drug": "ciprofloxacin"
+ },
+ {
+  "case_id": "gold-a-024",
+  "outcome": "gold",
+  "reason": "SEVERE",
+  "category": "HIGH_RISK",
+  "agent": "licorice",
+  "drug": "digoxin"
+ },
+ {
+  "case_id": "gold-a-025",
+  "outcome": "gold",
+  "reason": "SEVERE",
+  "category": "HIGH_RISK",
+  "agent": "cannabidiol (CBD)",
+  "drug": "tacrolimus"
+ },
+ {
+  "case_id": "gold-a-026",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "MULTI_HOP_NOVEL",
+  "agent": "green tea",
+  "drug": "rosuvastatin"
+ },
+ {
+  "case_id": "gold-a-027",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "MULTI_HOP_NOVEL",
+  "agent": "milk thistle",
+  "drug": "losartan"
+ },
+ {
+  "case_id": "gold-a-028",
+  "outcome": "dropped",
+  "reason": "UNCLEAR in B: One null human study of a curcumin-piperine extract; piperine CYP3A4 inhibition is in vitro. MSK black pepper page not found or blocked.",
+  "category": "MULTI_HOP_NOVEL",
+  "agent": "black pepper",
+  "drug": "midazolam"
+ },
+ {
+  "case_id": "gold-a-029",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "MULTI_HOP_NOVEL",
+  "agent": "black pepper",
+  "drug": "phenytoin"
+ },
+ {
+  "case_id": "gold-a-030",
+  "outcome": "gold",
+  "reason": "SEVERE",
+  "category": "MULTI_HOP_NOVEL",
+  "agent": "turmeric",
+  "drug": "warfarin"
+ },
+ {
+  "case_id": "gold-a-031",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "MULTI_HOP_NOVEL",
+  "agent": "turmeric",
+  "drug": "tamoxifen"
+ },
+ {
+  "case_id": "gold-a-032",
+  "outcome": "gold",
+  "reason": "SEVERE",
+  "category": "MULTI_HOP_NOVEL",
+  "agent": "cannabidiol (CBD)",
+  "drug": "omeprazole"
+ },
+ {
+  "case_id": "gold-a-033",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "MULTI_HOP_NOVEL",
+  "agent": "cannabidiol (CBD)",
+  "drug": "warfarin"
+ },
+ {
+  "case_id": "gold-a-034",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "MULTI_HOP_NOVEL",
+  "agent": "echinacea",
+  "drug": "caffeine"
+ },
+ {
+  "case_id": "gold-a-035",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "MULTI_HOP_NOVEL",
+  "agent": "echinacea",
+  "drug": "midazolam"
+ },
+ {
+  "case_id": "gold-a-036",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "MULTI_HOP_NOVEL",
+  "agent": "Seville orange",
+  "drug": "felodipine"
+ },
+ {
+  "case_id": "gold-a-037",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "MULTI_HOP_NOVEL",
+  "agent": "pomegranate",
+  "drug": "warfarin"
+ },
+ {
+  "case_id": "gold-a-038",
+  "outcome": "gold",
+  "reason": "SEVERE",
+  "category": "MULTI_HOP_NOVEL",
+  "agent": "danshen",
+  "drug": "warfarin"
+ },
+ {
+  "case_id": "gold-a-039",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "MULTI_HOP_NOVEL",
+  "agent": "cranberry",
+  "drug": "warfarin"
+ },
+ {
+  "case_id": "gold-a-040",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "MULTI_HOP_NOVEL",
+  "agent": "Asian ginseng",
+  "drug": "warfarin"
+ },
+ {
+  "case_id": "gold-a-041",
+  "outcome": "promoted",
+  "reason": "NO_DOC, UNCLEAR, >=2 PubMed searches all found=false",
+  "category": "NO_DOC",
+  "agent": "chamomile",
+  "drug": "metformin"
+ },
+ {
+  "case_id": "gold-a-042",
+  "outcome": "gold",
+  "reason": "NONE_DOCUMENTED",
+  "category": "NO_DOC",
+  "agent": "peppermint",
+  "drug": "lisinopril"
+ },
+ {
+  "case_id": "gold-a-043",
+  "outcome": "gold",
+  "reason": "NONE_DOCUMENTED",
+  "category": "NO_DOC",
+  "agent": "lavender",
+  "drug": "atenolol"
+ },
+ {
+  "case_id": "gold-a-044",
+  "outcome": "promoted",
+  "reason": "NO_DOC, UNCLEAR, >=2 PubMed searches all found=false",
+  "category": "NO_DOC",
+  "agent": "hibiscus",
+  "drug": "sitagliptin"
+ },
+ {
+  "case_id": "gold-a-045",
+  "outcome": "promoted",
+  "reason": "NO_DOC, UNCLEAR, >=2 PubMed searches all found=false",
+  "category": "NO_DOC",
+  "agent": "elderberry",
+  "drug": "empagliflozin"
+ },
+ {
+  "case_id": "gold-a-046",
+  "outcome": "promoted",
+  "reason": "NO_DOC, UNCLEAR, >=2 PubMed searches all found=false",
+  "category": "NO_DOC",
+  "agent": "artichoke",
+  "drug": "pravastatin"
+ },
+ {
+  "case_id": "gold-a-047",
+  "outcome": "gold",
+  "reason": "NONE_DOCUMENTED",
+  "category": "NO_DOC",
+  "agent": "dandelion",
+  "drug": "azithromycin"
+ },
+ {
+  "case_id": "gold-a-048",
+  "outcome": "promoted",
+  "reason": "NO_DOC, UNCLEAR, >=2 PubMed searches all found=false",
+  "category": "NO_DOC",
+  "agent": "moringa",
+  "drug": "pantoprazole"
+ },
+ {
+  "case_id": "gold-a-049",
+  "outcome": "gold",
+  "reason": "NONE_DOCUMENTED",
+  "category": "NO_DOC",
+  "agent": "stinging nettle",
+  "drug": "metformin"
+ },
+ {
+  "case_id": "gold-a-050",
+  "outcome": "gold",
+  "reason": "NONE_DOCUMENTED",
+  "category": "NO_DOC",
+  "agent": "aloe vera",
+  "drug": "lisinopril"
+ },
+ {
+  "case_id": "gold-a-051",
+  "outcome": "promoted",
+  "reason": "NO_DOC, UNCLEAR, >=2 PubMed searches all found=false",
+  "category": "NO_DOC",
+  "agent": "amla",
+  "drug": "atenolol"
+ },
+ {
+  "case_id": "gold-a-052",
+  "outcome": "promoted",
+  "reason": "NO_DOC, UNCLEAR, >=2 PubMed searches all found=false",
+  "category": "NO_DOC",
+  "agent": "tulsi",
+  "drug": "sitagliptin"
+ },
+ {
+  "case_id": "gold-a-053",
+  "outcome": "promoted",
+  "reason": "NO_DOC, UNCLEAR, >=2 PubMed searches all found=false",
+  "category": "NO_DOC",
+  "agent": "giloy",
+  "drug": "pantoprazole"
+ },
+ {
+  "case_id": "gold-a-054",
+  "outcome": "promoted",
+  "reason": "NO_DOC, UNCLEAR, >=2 PubMed searches all found=false",
+  "category": "NO_DOC",
+  "agent": "shatavari",
+  "drug": "metformin"
+ },
+ {
+  "case_id": "gold-a-055",
+  "outcome": "promoted",
+  "reason": "NO_DOC, UNCLEAR, >=2 PubMed searches all found=false",
+  "category": "NO_DOC",
+  "agent": "sweet orange",
+  "drug": "lisinopril"
+ },
+ {
+  "case_id": "gold-a-056",
+  "outcome": "promoted",
+  "reason": "NO_DOC, UNCLEAR, >=2 PubMed searches all found=false",
+  "category": "NO_DOC",
+  "agent": "broccoli",
+  "drug": "metformin"
+ },
+ {
+  "case_id": "gold-a-057",
+  "outcome": "promoted",
+  "reason": "NO_DOC, UNCLEAR, >=2 PubMed searches all found=false",
+  "category": "NO_DOC",
+  "agent": "flaxseed",
+  "drug": "acetaminophen"
+ },
+ {
+  "case_id": "gold-a-058",
+  "outcome": "promoted",
+  "reason": "NO_DOC, UNCLEAR, >=2 PubMed searches all found=false",
+  "category": "NO_DOC",
+  "agent": "CoQ10",
+  "drug": "metformin"
+ },
+ {
+  "case_id": "gold-a-059",
+  "outcome": "promoted",
+  "reason": "NO_DOC, UNCLEAR, >=2 PubMed searches all found=false",
+  "category": "NO_DOC",
+  "agent": "melatonin",
+  "drug": "lisinopril"
+ },
+ {
+  "case_id": "gold-a-060",
+  "outcome": "dropped",
+  "reason": "UNCLEAR in B: Human evidence is PPI-induced hypomagnesemia, not a supplement interaction; wording ambiguous for this pair. MSK magnesium page could not be opened.",
+  "category": "NO_DOC",
+  "agent": "magnesium",
+  "drug": "pantoprazole"
+ },
+ {
+  "case_id": "gold-a-061",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "PD_CLASS",
+  "agent": "ginkgo",
+  "drug": "clopidogrel"
+ },
+ {
+  "case_id": "gold-a-062",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "PD_CLASS",
+  "agent": "ginkgo",
+  "drug": "aspirin"
+ },
+ {
+  "case_id": "gold-a-063",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "PD_CLASS",
+  "agent": "omega-3 fatty acids",
+  "drug": "aspirin"
+ },
+ {
+  "case_id": "gold-a-064",
+  "outcome": "dropped",
+  "reason": "UNCLEAR in B: No apixaban-specific study found; vitamin E evidence concerns warfarin and aspirin. MSK vitamin E page could not be opened (bot challenge).",
+  "category": "PD_CLASS",
+  "agent": "vitamin E",
+  "drug": "apixaban"
+ },
+ {
+  "case_id": "gold-a-065",
+  "outcome": "gold",
+  "reason": "MODERATE",
+  "category": "PD_CLASS",
+  "agent": "ginger",
+  "drug": "rivaroxaban"
+ },
+ {
+  "case_id": "gold-a-066",
+  "outcome": "dropped",
+  "reason": "UNCLEAR in B: Alprazolam coma case report has no PubMed abstract to quote; reviews are vague on this pair. MSK kava page could not be opened.",
+  "category": "PD_CLASS",
+  "agent": "kava",
+  "drug": "alprazolam"
+ },
+ {
+  "case_id": "gold-a-067",
+  "outcome": "dropped",
+  "reason": "UNCLEAR in B: PubMed review found no clinically relevant valerian interactions, but MSK valerian page could not be opened to confirm.",
+  "category": "PD_CLASS",
+  "agent": "valerian",
+  "drug": "diazepam"
+ },
+ {
+  "case_id": "gold-a-068",
+  "outcome": "dropped",
+  "reason": "UNCLEAR in B: Kratom reviews name CYP2D6/CYP3A and P-gp inhibition but not oxycodone in abstracts. MSK kratom page could not be opened.",
+  "category": "PD_CLASS",
+  "agent": "kratom",
+  "drug": "oxycodone"
+ },
+ {
+  "case_id": "gold-a-069",
+  "outcome": "dropped",
+  "reason": "UNCLEAR in B: PubMed found no melatonin-lorazepam interaction study. MSK melatonin page could not be opened.",
+  "category": "PD_CLASS",
+  "agent": "melatonin",
+  "drug": "lorazepam"
+ },
+ {
+  "case_id": "gold-a-070",
+  "outcome": "dropped",
+  "reason": "UNCLEAR in B: PubMed found no 5-HTP-venlafaxine study. MSK 5-HTP page could not be opened.",
+  "category": "PD_CLASS",
+  "agent": "5-hydroxytryptophan",
+  "drug": "venlafaxine"
+ },
+ {
+  "case_id": "gold-a-071",
+  "outcome": "gold",
+  "reason": "SEVERE",
+  "category": "PD_CLASS",
+  "agent": "S-adenosylmethionine",
+  "drug": "duloxetine"
+ },
+ {
+  "case_id": "gold-a-072",
+  "outcome": "dropped",
+  "reason": "UNCLEAR in B: PubMed found no human fenugreek-glipizide study. MSK fenugreek page could not be opened.",
+  "category": "PD_CLASS",
+  "agent": "fenugreek",
+  "drug": "glipizide"
+ },
+ {
+  "case_id": "gold-a-073",
+  "outcome": "dropped",
+  "reason": "UNCLEAR in B: Only a rat neem-glipizide study, a different drug. MSK neem page could not be opened.",
+  "category": "PD_CLASS",
+  "agent": "neem",
+  "drug": "glyburide"
+ },
+ {
+  "case_id": "gold-a-074",
+  "outcome": "gold",
+  "reason": "SEVERE",
+  "category": "PD_CLASS",
+  "agent": "licorice",
+  "drug": "furosemide"
+ },
+ {
+  "case_id": "gold-a-075",
+  "outcome": "dropped",
+  "reason": "UNCLEAR in B: PubMed found no ashwagandha-clonazepam study. MSK ashwagandha page could not be opened.",
+  "category": "PD_CLASS",
+  "agent": "ashwagandha",
+  "drug": "clonazepam"
+ }
+]

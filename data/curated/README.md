@@ -17,6 +17,8 @@ Columns:
 - `citation`: Verified PMID or DOI (required for active rows)
 - `notes`: Free-text provenance notes
 
+`CONTAINS` rows for the ~26 compounds beyond the original seed were added by `herbrx ingest constituents`: InChIKey/SMILES from PubChem PUG-REST, and a citation only when one sentence of a fetched PubMed abstract names the plant, the compound and a containment phrase (gold-cited PMIDs are never used). Rows without a confirmed citation would be listed in `docs/reports/curation_todo.md`.
+
 ## 2. `nr_regulation.csv`
 Nuclear receptor (`NR1I2`/PXR, `AHR`) transcriptional upregulation of ADME enzymes and transporters (`UPREGULATES` edges).
 
